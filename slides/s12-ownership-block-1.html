@@ -1836,12 +1836,6 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   </ol>
   
 </section>
-<section class="part" data-background-color="#23373B">
-  <div class="eyebrow">BLOCK 1 · PART 2</div>
-  <h1>Mini-Rust and its type&nbsp;system</h1>
-  <div class="sub">stages 1 to 3: ownership, borrowing,&nbsp;liveness</div>
-  
-</section>
 <section>
   <h2>a box in&nbsp;memory</h2>
   <figure class="s12-mem">
@@ -1879,6 +1873,12 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
     <li>a variable is a slot; a box is a pointer to a heap cell, and the variable that holds it <span class="hl">owns</span> the&nbsp;cell</li>
     <li class="fragment" data-fragment-index="0">a move copies the pointer and makes the source unusable; the cell is freed when its owner reaches the end of its&nbsp;scope</li>
   </ul>
+  
+</section>
+<section class="part" data-background-color="#23373B">
+  <div class="eyebrow">BLOCK 1 · PART 2</div>
+  <h1>Mini-Rust and its type&nbsp;system</h1>
+  <div class="sub">stages 1 to 3: ownership, borrowing,&nbsp;liveness</div>
   
 </section>
 <section>
