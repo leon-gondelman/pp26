@@ -1685,7 +1685,7 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
     <tr><td>appendix</td><td>the Python type checker: its form, its validation, its use; a chronology of&nbsp;Rust</td></tr>
     <tr><th>block&nbsp;2</th><th></th></tr>
     <tr><td>part&nbsp;3</td><td>stages 4 and 5: pending values, lifetime&nbsp;parameters</td></tr>
-    <tr><td>part&nbsp;4</td><td>mini-Rust as a model of Rust:<br>Oxide and RustBelt, its evidence, its differences from&nbsp;Rust</td></tr>
+    <tr><td>part&nbsp;4</td><td>mini-Rust as a model of Rust: Oxide and RustBelt, its evidence, its differences from&nbsp;Rust</td></tr>
     <tr><td>part&nbsp;5</td><td>unsafe code: a correct program rejected, semantic&nbsp;typing</td></tr>
   </table>
   
@@ -1762,7 +1762,7 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
   <table class="s12-facts">
     <tr><th>Rust</th><th>reads&nbsp;as</th></tr>
     <tr><td><code>let x =&nbsp;e;</code></td><td>OCaml's <code>let x = e&nbsp;in</code></td></tr>
-    <tr class="fragment"><td><code>fn f(x: i32) -&gt; i32 { x + 1&nbsp;}</code></td><td><code>let f (x : int) : int = x + 1</code>;<br>a block has the value of its last&nbsp;expression</td></tr>
+    <tr class="fragment"><td><code>fn f(x: i32) -&gt; i32 { x + 1&nbsp;}</code></td><td><code>let f (x : int) : int = x + 1</code>; a block has the value of its last&nbsp;expression</td></tr>
     <tr class="fragment"><td><code>Box::new(e)</code></td><td>allocate a heap cell that holds <code>e</code>: like <code>ref e</code>, with one&nbsp;owner</td></tr>
     <tr class="fragment"><td><code>&amp;x</code> &nbsp; <code>&amp;mut x</code> &nbsp;&nbsp;<code>*r</code></td><td>a pointer to <code>x</code>, read-only or read-write; follow the pointer&nbsp;<code>r</code></td></tr>
     <tr class="fragment"><td><code>println!("{}",&nbsp;e)</code></td><td>print the value of <code>e</code> (the <code>!</code> marks a&nbsp;macro)</td></tr>
@@ -2269,7 +2269,7 @@ x = 0;
     <tr><th>system</th><th>judgment</th><th>what it&nbsp;adds</th><th>required&nbsp;by</th></tr>
     <tr><td>simple&nbsp;typing</td><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\)</td><td></td><td></td></tr>
     <tr class="fragment"><td>1&nbsp;ownership</td><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td>output environment; copy,&nbsp;move</td><td><code>consume(p);&nbsp;*p</code></td></tr>
-    <tr class="fragment"><td>2&nbsp;borrowing</td><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td data-widow="1">loans in types; \(F(\Gamma)\);<br>two permissions; scope&nbsp;end</td><td><code>{ let x = 42; &amp;x&nbsp;}</code></td></tr>
+    <tr class="fragment"><td>2&nbsp;borrowing</td><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td data-widow="1">loans in types; \(F(\Gamma)\); two permissions; scope&nbsp;end</td><td><code>{ let x = 42; &amp;x&nbsp;}</code></td></tr>
     <tr class="fragment"><td>3&nbsp;liveness</td><td data-widow="1">\(\Gamma;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td data-widow="1">\(K\);&nbsp;\(F(\Gamma,K)\)</td><td><code>*r; let w = &amp;mut&nbsp;x</code></td></tr>
   </table>
   <p class="fragment">left open for block&nbsp;2</p>
@@ -2333,8 +2333,8 @@ x = 0;
   <p>each program is translated to Rust and compiled; the two verdicts are&nbsp;compared</p>
   <table class="s12-facts">
     <tr><th>programs</th><th>number</th><th>result</th><th>module for <code>python3&nbsp;-m</code></th></tr>
-    <tr><td>every program of 1 to 7 nodes of the syntax tree, <span style="white-space:nowrap">up to&nbsp;renaming</span></td><td>621,954</td><td><span class="hl">none</span> accepted by stage 5 and rejected by <code>rustc</code>;<br>6,536 rejected by stage 5&nbsp;alone</td><td><code>tests.generate</code></td></tr>
-    <tr><td>examples of RustBelt, Oxide, Pearce, the Rust Book, the&nbsp;Rustonomicon</td><td>91</td><td>89 agreements;<br>2 rejected by stage 5&nbsp;alone</td><td><code>tests.literature</code></td></tr>
+    <tr><td>every program of 1 to 7 nodes of the syntax tree, up to&nbsp;renaming</td><td>621,954</td><td><span class="hl">none</span> accepted by stage 5 and rejected by <code>rustc</code>; 6,536 rejected by stage 5&nbsp;alone</td><td><code>tests.generate</code></td></tr>
+    <tr><td>examples of RustBelt, Oxide, Pearce, the Rust Book, the&nbsp;Rustonomicon</td><td>91</td><td>89 agreements; 2 rejected by stage 5&nbsp;alone</td><td><code>tests.literature</code></td></tr>
     <tr><td>verdicts stated in the lecture, the exercises and the&nbsp;lab</td><td>133</td><td>133&nbsp;hold</td><td><code>tests.slides</code></td></tr>
     <tr><td>the 18 examples of the&nbsp;playground</td><td>18</td><td>18&nbsp;agreements</td><td><code>tests.differential</code></td></tr>
   </table>
@@ -2406,7 +2406,7 @@ x = 0;
   <table class="s12-facts">
     <tr><th>where</th><th>what the checker&nbsp;gives</th></tr>
     <tr><td>a slide with a&nbsp;rule</td><td>a button, at the bottom right, that opens the code of the&nbsp;rule</td></tr>
-    <tr class="fragment"><td>a slide with a&nbsp;derivation</td><td>the same derivation in the playground,<br>with the judgments that the slide leaves&nbsp;out</td></tr>
+    <tr class="fragment"><td>a slide with a&nbsp;derivation</td><td>the same derivation in the playground, with the judgments that the slide leaves&nbsp;out</td></tr>
     <tr class="fragment"><td>an&nbsp;exercise</td><td>the verdict of each stage on the program of the exercise, from the command&nbsp;line</td></tr>
     <tr class="fragment"><td>the&nbsp;lab</td><td>a premise to delete, a rule to write on paper, a comparison with&nbsp;<code>rustc</code></td></tr>
   </table>

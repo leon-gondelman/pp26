@@ -1821,11 +1821,11 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <h2>differences between mini-Rust and&nbsp;Rust</h2>
   <table class="s12-facts">
     <tr><th>program whose translation Rust&nbsp;accepts</th><th>ground of the rejection by&nbsp;mini-Rust</th></tr>
-    <tr class="fragment"><td><code>let r = &amp;mut x; both(r, &amp;mut y);&nbsp;*r</code></td><td>the call moves <code>r</code>; Rust lends <code>*r</code> again for the call,<br>a <span class="hl">reborrow</span>, and <code>r</code> is usable after&nbsp;it</td></tr>
+    <tr class="fragment"><td><code>let r = &amp;mut x; both(r, &amp;mut y);&nbsp;*r</code></td><td>the call moves <code>r</code>; Rust lends <code>*r</code> again for the call, a <span class="hl">reborrow</span>, and <code>r</code> is usable after&nbsp;it</td></tr>
     <tr class="fragment"><td><code>let r = &amp;mut x;&nbsp;inspect(r)</code></td><td>no coercion of an exclusive reference to a shared one at a&nbsp;call</td></tr>
-    <tr class="fragment"><td><code>{ let x = 1; &amp;x };&nbsp;()</code></td><td>the type of the block is a reference to its local variable,<br>even though the value is&nbsp;discarded</td></tr>
+    <tr class="fragment"><td><code>{ let x = 1; &amp;x };&nbsp;()</code></td><td>the type of the block is a reference to its local variable, even though the value is&nbsp;discarded</td></tr>
     <tr class="fragment"><td><code>let b =&nbsp;Box::new(&amp;x)</code></td><td>a box holds owned data only: no box of a&nbsp;reference</td></tr>
-    <tr class="fragment"><td><code>let r = &amp;x; let s = &amp;mut&nbsp;r</code></td><td>a borrowed variable has owned type:<br>no reference to a&nbsp;reference</td></tr>
+    <tr class="fragment"><td><code>let r = &amp;x; let s = &amp;mut&nbsp;r</code></td><td>a borrowed variable has owned type: no reference to a&nbsp;reference</td></tr>
     <tr class="fragment"><td><code>let x = 1; let x = 2;&nbsp;x</code></td><td>a variable is declared once: no&nbsp;shadowing</td></tr>
   </table>
   
@@ -1961,7 +1961,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <table class="s12-facts">
     <tr><th>judgment</th><th>what it&nbsp;states</th><th>what it cannot&nbsp;state</th></tr>
     <tr><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\)</td><td>which kind of value an expression&nbsp;has</td><td>that a value is no longer&nbsp;available</td></tr>
-    <tr class="fragment"><td data-widow="1">\(\Gamma;\Pi;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td>what may be done with a value,<br>and until&nbsp;when</td><td>that code outside the rules respects its&nbsp;signature</td></tr>
+    <tr class="fragment"><td data-widow="1">\(\Gamma;\Pi;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td>what may be done with a value, and until&nbsp;when</td><td>that code outside the rules respects its&nbsp;signature</td></tr>
     <tr class="fragment"><td data-widow="1">\(\vDash&nbsp;e:\tau\)</td><td>that the executions of a program respect its&nbsp;type</td><td></td></tr>
   </table>
   <ul class="wide">
@@ -1975,7 +1975,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <h2>reading and&nbsp;material</h2>
   <ul class="wide">
     <li>A. Weiss, O. Gierczak, D. Patterson, A. Ahmed. <a class="cite" href="https://arxiv.org/abs/1903.00982" target="_blank" rel="noopener"><em>Oxide: The Essence of&nbsp;Rust</em></a></li>
-    <li>R. Jung, J.-H. Jourdan, R. Krebbers, D. Dreyer. <a class="cite" href="https://plv.mpi-sws.org/rustbelt/popl18/" target="_blank" rel="noopener"><em>RustBelt:<br>Securing the Foundations of the Rust Programming Language</em></a>. POPL&nbsp;2018</li>
+    <li>R. Jung, J.-H. Jourdan, R. Krebbers, D. Dreyer. <a class="cite" href="https://plv.mpi-sws.org/rustbelt/popl18/" target="_blank" rel="noopener"><em>RustBelt: Securing the Foundations of the Rust Programming Language</em></a>. POPL&nbsp;2018</li>
     <li><a class="cite" href="https://doc.rust-lang.org/nomicon/" target="_blank" rel="noopener"><em>The Rustonomicon</em></a>, chapters on ownership, lifetimes and unsafe&nbsp;code</li>
     <li>N. Matsakis. <a class="cite" href="https://github.com/rust-lang/rfcs/blob/master/text/2094-nll.md" target="_blank" rel="noopener"><em>RFC 2094: Non-lexical&nbsp;lifetimes</em></a></li>
     <li>for the lab: <a class="cite" href="minirust/index.html" target="_blank" rel="noopener">the mini-Rust checker, stage by stage</a>, and its&nbsp;<a class="cite" href="minirust/playground/index.html" target="_blank" rel="noopener">playground</a></li>
