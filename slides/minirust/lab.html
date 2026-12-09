@@ -81,7 +81,7 @@ button.open::after{content:" \2192"}
 <p>The lab works on the six checkers (simple typing, then stages 1 to 5), in the folder <code>minirust</code>. The file <code>checkers/READING.md</code> gives the order of reading and the names of the code; the page <code>index.html</code> shows each rule followed by its code. All commands run from the folder <code>minirust</code>.</p>
 <pre class="py"><code>python3<span class="w"> </span>-m<span class="w"> </span>tests.regression
 python3<span class="w"> </span>-m<span class="w"> </span>checkers<span class="w"> </span><span class="s2">&quot;let p = Box::new(42); consume(p); *p&quot;</span>
-python3<span class="w"> </span>serve.py<span class="w">        </span><span class="c1"># then http://127.0.0.1:8000/playground/index.html</span></code></pre>
+python3<span class="w"> </span>serve.py<span class="w">        </span><span class="c1"># then the address it prints: http://127.0.0.1:8000/playground/index.html</span></code></pre>
 <p>The playground edits a mini-Rust program, never the checker. A change to the checker is made in the Python files; the server is restarted after it.</p>
 <section class="exercise"><h2>Exercise 1: environments under copy and move</h2>
 <p>Given the program below, predict the verdict of simple typing and of stage 1, then write, for each use of a variable, the environment before it and the environment after it, with <code>†</code> on the moved variables.</p>

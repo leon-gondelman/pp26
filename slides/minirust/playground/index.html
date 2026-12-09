@@ -257,12 +257,25 @@ function loadExample() {
   openStage(firstInteresting());
 }
 
-async function post(path, body) {
-  const r = await fetch(path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+// A verdict comes from serve.py: the server of this page if it is serve.py, else serve.py on this machine,
+// on the first of its ports that answers (a page of a deck or of the lab, served by another program).
+const SERVERS = ['', 'http://127.0.0.1:8000', 'http://127.0.0.1:8001', 'http://127.0.0.1:8002'];
+let server = null;
+async function ask(base, path, body) {
+  const r = await fetch(base + path, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
   if (!r.ok) throw Error('no answer');
-  return r.json();
+  const answer = await r.json();
+  if (answer.server !== 'mini-rust') throw Error('another server');
+  return answer;
 }
-const NO_SERVER = 'An edited program is checked by the local server: run python3 serve.py in the folder minirust, then open http://127.0.0.1:8000/playground/index.html.';
+async function post(path, body) {
+  if (server !== null) return ask(server, path, body);
+  for (const base of SERVERS) {
+    try { const answer = await ask(base, path, body); server = base; return answer; } catch (e) {}
+  }
+  throw Error('no answer');
+}
+const NO_SERVER = 'An edited program is checked by the local server: run python3 serve.py in the folder minirust, then press the button again.';
 
 async function check() {
   const mine = ++request, source = $('source').value;

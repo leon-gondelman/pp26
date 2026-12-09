@@ -7,7 +7,7 @@ The lab works on the six checkers (simple typing, then stages 1 to 5), in the fo
 ```sh
 python3 -m tests.regression
 python3 -m checkers "let p = Box::new(42); consume(p); *p"
-python3 serve.py        # then http://127.0.0.1:8000/playground/index.html
+python3 serve.py        # then the address it prints: http://127.0.0.1:8000/playground/index.html
 ```
 
 The playground edits a mini-Rust program, never the checker. A change to the checker is made in
