@@ -1655,12 +1655,12 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
   <h2>construction of the type&nbsp;system</h2>
   <p>from the judgment of session 11, one component at a time; each stage is required by a program that the rules before it get&nbsp;wrong</p>
   <table class="s12-facts">
-    <tr><th>stage</th><th>idea</th><th>what the judgment&nbsp;gains</th></tr>
-    <tr><td>1</td><td>ownership</td><td>an environment after the&nbsp;expression</td></tr>
-    <tr class="fragment"><td>2</td><td>borrowing</td><td>loans, recorded in the types of&nbsp;pointers</td></tr>
-    <tr class="fragment"><td>3</td><td>borrowing</td><td>loans that end at the last&nbsp;use</td></tr>
-    <tr class="fragment"><td>4</td><td>borrowing</td><td>loans of values that no variable&nbsp;holds</td></tr>
-    <tr class="fragment"><td>5</td><td>lifetimes</td><td>signatures that say where a result comes&nbsp;from</td></tr>
+    <tr><th>stage</th><th>idea</th><th>what the judgment&nbsp;gains</th><th>notation</th></tr>
+    <tr><td>1</td><td>ownership</td><td>an environment after the&nbsp;expression</td><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\dashv\Gamma'\)</td></tr>
+    <tr class="fragment"><td>2</td><td>borrowing</td><td>loans, recorded in the types of&nbsp;pointers</td><td data-widow="1">\(\sref{\{\shr{x}\}}{\tint}\)</td></tr>
+    <tr class="fragment"><td>3</td><td>borrowing</td><td>loans that end at the last&nbsp;use</td><td data-widow="1">\(\Gamma;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td></tr>
+    <tr class="fragment"><td>4</td><td>borrowing</td><td>loans of values that no variable&nbsp;holds</td><td data-widow="1">\(\Gamma;\Pi;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td></tr>
+    <tr class="fragment"><td>5</td><td>lifetimes</td><td>signatures that say where a result comes&nbsp;from</td><td data-widow="1">\(\forall\rho.\ (\sref{\{\rho\}}{\tint}) \rightarrow&nbsp;\sref{\{\rho\}}{\tint}\)</td></tr>
   </table>
   
 </section>
