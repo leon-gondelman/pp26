@@ -1520,6 +1520,9 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 .reveal #b1-summary table.s12-facts td:nth-child(2) { white-space: nowrap; }
 /* a table row that is a fragment not yet shown draws no rule */
 .reveal table tr.fragment:not(.visible) > :is(td, th) { border-color: transparent; }
+/* the playground itself on a slide: the page in a frame, enlarged to the text size of the deck */
+.reveal .s12-play { height: 590px; margin: 0 0 32px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 8px; background: #fff; }
+.reveal .s12-play iframe { display: block; width: 80%; height: 80%; max-width: none; max-height: none; border: 0; transform: scale(1.25); transform-origin: 0 0; }
 </style>
 <div id="toc" hidden><h3>Parts</h3><ol id="toc-list"></ol></div>
 <div class="reveal"><div class="slides">

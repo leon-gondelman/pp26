@@ -1520,6 +1520,9 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 .reveal #b1-summary table.s12-facts td:nth-child(2) { white-space: nowrap; }
 /* a table row that is a fragment not yet shown draws no rule */
 .reveal table tr.fragment:not(.visible) > :is(td, th) { border-color: transparent; }
+/* the playground itself on a slide: the page in a frame, enlarged to the text size of the deck */
+.reveal .s12-play { height: 590px; margin: 0 0 32px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 8px; background: #fff; }
+.reveal .s12-play iframe { display: block; width: 80%; height: 80%; max-width: none; max-height: none; border: 0; transform: scale(1.25); transform-origin: 0 0; }
 </style>
 <div id="toc" hidden><h3>Parts</h3><ol id="toc-list"></ol></div>
 <div class="reveal"><div class="slides">
@@ -1681,16 +1684,12 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
 <section id="b1-checker">
   <h2>the Python type checker of the&nbsp;lecture</h2>
   <a class="apx" href="#/b1-apx-structure" data-tip="the checker in detail: structure, validation, playground">appendix</a>
-  <div class="cols" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 56px">
-    <div>
-      <ul>
-        <li>one Python class per checker, each extending the one&nbsp;before</li>
-        <li>from the first rule on, a button at the bottom right of a slide opens the code of its&nbsp;rule</li>
-        <li><a class="cite" href="minirust/index.html" target="_blank" rel="noopener">the checker, stage by stage</a>: each rule and its&nbsp;code</li>
-        <li><a class="cite" href="minirust/playground/index.html" target="_blank" rel="noopener">the playground</a>, at the right: the verdict of every checker on one program, and the derivation&nbsp;tree</li>
-      </ul>
-    </div>
-    <figure class="s12-shot"><img src="figures12/playground.png" alt="The playground: a program, the verdicts of the six checkers and the derivation tree of one of them"></figure>
+  <div class="s12-play"><iframe src="minirust/playground/index.html" onload="var w=this.contentWindow;setTimeout(function(){w.scrollTo(0,0)},500)" title="The mini-Rust playground: a program, the verdicts of the six checkers and the derivation tree of one of them"></iframe></div>
+  <div class="swap s12-say">
+    <p class="fragment current-visible" data-fragment-index="0"><a class="cite" href="minirust/playground/index.html" target="_blank" rel="noopener">the playground</a>: the verdict of every checker on one program, and the derivation&nbsp;tree</p>
+    <p class="fragment current-visible" data-fragment-index="1">one Python class per checker, each extending the one&nbsp;before</p>
+    <p class="fragment current-visible" data-fragment-index="2">from the first rule on, a button at the bottom right of a slide opens the code of its&nbsp;rule</p>
+    <p class="fragment" data-fragment-index="3"><a class="cite" href="minirust/index.html" target="_blank" rel="noopener">the checker, stage by stage</a>: each rule and its&nbsp;code</p>
   </div>
   
 </section>
