@@ -1800,9 +1800,9 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <table class="s12-facts">
     <tr><th></th><th>mini-Rust</th><th>Oxide&nbsp;(2019)</th><th>λ<sub>Rust</sub>, RustBelt&nbsp;(2018)</th></tr>
     <tr class="fragment"><td>programs&nbsp;typed</td><td>expressions of a small source&nbsp;language</td><td>a language close to source-level&nbsp;Rust</td><td>function bodies in continuation-passing style, near the compiler's intermediate&nbsp;form</td></tr>
-    <tr class="fragment"><td>a reference type&nbsp;carries</td><td>a set of&nbsp;loans</td><td>a region;<br>the environment gives its set of&nbsp;loans</td><td>a lifetime&nbsp;\(\kappa\)</td></tr>
-    <tr class="fragment"><td>end of a&nbsp;borrow</td><td>computed: no live variable and no pending value carries the&nbsp;loan</td><td>computed:<br>loan sets emptied by the&nbsp;rules</td><td>stated: an instruction of the program ends the&nbsp;lifetime</td></tr>
-    <tr class="fragment"><td>what is&nbsp;established</td><td><span class="hl">tested</span> against the Rust&nbsp;compiler</td><td><span class="hl">proved</span>: type safety,<br>by progress and&nbsp;preservation</td><td><span class="hl">proved</span> in Coq: type safety, and several libraries with unsafe&nbsp;code</td></tr>
+    <tr class="fragment"><td>a reference type&nbsp;carries</td><td>a set of&nbsp;loans</td><td>a region; the environment gives its set of&nbsp;loans</td><td>a lifetime&nbsp;\(\kappa\)</td></tr>
+    <tr class="fragment"><td>end of a&nbsp;borrow</td><td>computed: no live variable and no pending value carries the&nbsp;loan</td><td>computed: loan sets emptied by the&nbsp;rules</td><td>stated: an instruction of the program ends the&nbsp;lifetime</td></tr>
+    <tr class="fragment"><td>what is&nbsp;established</td><td><span class="hl">tested</span> against the Rust&nbsp;compiler</td><td><span class="hl">proved</span>: type safety, by progress and&nbsp;preservation</td><td><span class="hl">proved</span> in Coq: type safety, and several libraries with unsafe&nbsp;code</td></tr>
   </table>
   
 </section>
