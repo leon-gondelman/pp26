@@ -2052,7 +2052,21 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
     <li>from the dangling pointer: no reference outlives the variable it points&nbsp;to</li>
     <li class="fragment">from the write under a second pointer: at any time, a variable has <span class="hl">several shared references or one exclusive&nbsp;reference</span></li>
   </ul>
-  <p class="fragment">in mini-Rust no reference points inside a box, so a write under a shared reference could free nothing; the second requirement is kept, since it must hold for data such as the array of that&nbsp;example</p>
+  <div class="cols fragment" id="b1-req-two">
+    <div>
+      <pre><code class="nohighlight"><span class="kw">let</span> f = &amp;v[0];
+v.push(4);
+println!(<span class="str">"{}"</span>, f);</code></pre>
+      <p>Rust: <code>f</code> points into the array; the write may free the&nbsp;array</p>
+    </div>
+    <div>
+      <pre><code class="nohighlight"><span class="kw">let</span> r = &amp;x;
+x = 0;
+*r</code></pre>
+      <p>mini-Rust: <code>r</code> points to the variable; the write frees&nbsp;nothing</p>
+    </div>
+  </div>
+  <p class="fragment">both programs are rejected: one rule for every type of&nbsp;data</p>
   
 </section>
 <section>
@@ -2064,7 +2078,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   </table>
   <ul>
     <li class="fragment" data-widow="1">the type of a reference records the loans that it may come from: \(\bor{x}\) has type \(\sref{\{\shr{x}\}}{\tau_0}\), “a shared reference obtained by borrowing&nbsp;\(x\)”</li>
-    <li class="fragment" data-widow="1">\(\Copy(\sref{\Lambda}{\tau_0})\): two readers are harmless; \(\mref{\Lambda}{\tau_0}\) is not copyable: a copy would be a second&nbsp;writer</li>
+    <li class="fragment" data-widow="1">\(\Copy(\sref{\Lambda}{\tau_0})\): two readers are harmless;<br>\(\mref{\Lambda}{\tau_0}\) is not copyable: a copy would be a second&nbsp;writer</li>
     <li class="fragment">left out: borrowing a part of a value (<code>&amp;p.x</code>), references to references, and Rust's <code>let mut</code> (every variable of mini-Rust can be borrowed&nbsp;exclusively)</li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/types.py#L53" data-file="minirust/checkers/types.py" data-at="# --- definition: copyable types" data-to="# ---" target="_blank" rel="noopener">copyable&nbsp;types</a></p>
@@ -2079,6 +2093,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
     <tr class="fragment"><td class="r" data-widow="1">\(\loans(\tau_0)=\loans(\tunit)\)</td><td class="c" data-widow="1">\(=\)</td><td data-widow="1">\(\emptyset\)</td><td>no loan in the other&nbsp;types</td></tr>
   </table>
   <p class="fragment" data-widow="1">example: with \(\Gamma = x:\tint,\ r:\sref{\{\shr{x}\}}{\tint}\), the loans in force are&nbsp;\(F(\Gamma)=\{\shr{x}\}\)</p>
+  <p class="fragment" data-widow="1">no rule ends a loan: it stops being in force when no variable of \(\Gamma\) carries&nbsp;it;<br>at stage&nbsp;2, when the variable that holds the reference leaves its&nbsp;scope</p>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v2_borrowing.py#L22" data-file="minirust/checkers/v2_borrowing.py" data-at="# --- definition: loans in force (stage 2)" data-to="# ---" target="_blank" rel="noopener">loans in&nbsp;force</a></p>
   
 </section>
