@@ -90,6 +90,62 @@ EXAMPLES = [
        'r has type &{shr x} int: no rule writes through a shared reference.'),
 ]
 
+# The programs of the exercise sheet (exercises/statements.tex), in its order, each under the title of
+# its exercise (the key 'group'). Exercise 3 a) gives an
+# expression with x free: it is closed here by let x = 42. Exercises 5 b), 5 c) and 6 are function
+# definitions or Rust programs, which a program of the playground cannot hold.
+abc = lambda first, last: Let('a', first, Let('b', Var('a'), Let('c', Var('b'), last)))
+pq = lambda body: Let('p', Box(Int(1)), Let('r', Borrow('shr', 'p'), Let('q', Var('p'), body)))
+EXERCISES = [
+    ex('x1_a', '1, with *a',
+       abc(Box(Int(1)), Deref('a')), 'ARRRRR',
+       'let b = a moves a: Γ holds a : †Box int, and the premise Γ(a) = Box int of the rule deref fails.'),
+    ex('x1_c', '1, with *c',
+       abc(Box(Int(1)), Deref('c')), 'AAAAAA',
+       'c holds the box: *c copies the integer and leaves c in Γ.'),
+    ex('x1_int', '1, with integers',
+       abc(Int(1), Var('a')), 'AAAAAA',
+       'int is Copy: every use of a variable is typed by the rule copy, and nothing is moved.'),
+    ex('x2_a', '2 a)',
+       x42(Let('r', Borrow('mut', 'x'), Let('y', Var('x'), Deref('r')))), 'UURRRR',
+       'F(Γ) = {mut x} at the copy of x: the premise readable(x, F) fails.'),
+    ex('x2_b', '2 b)',
+       x42(Let('r', Borrow('shr', 'x'), Let('y', Var('x'), Deref('r')))), 'UUAAAA',
+       'F(Γ) = {shr x} at the copy of x: x is readable under a shared loan.'),
+    ex('x2_c', '2 c)',
+       pq(Deref('q')), 'UURAAA',
+       'F(Γ) = {shr p} at the move of p: at stage 2 the premise unborrowed(p, F) fails. From stage 3 on the program is accepted (exercise 3 b).'),
+    ex('x2_d', '2 d)',
+       x42(Let('r', Borrow('shr', 'x'), SetDeref('r', Int(0)))), 'UURRRR',
+       'r has type &{shr x} int: the rule write asks for an exclusive reference.', UNIT),
+    ex('x3_a', '3 a), after let x = 42',
+       x42(Let('r', Borrow('shr', 'x'), Seq(Deref('r'), Let('w', Borrow('mut', 'x'), SetDeref('w', Int(0)))))), 'UURAAA',
+       'live(e, ∅) = {x} for the expression of the exercise; at &mut x the reference r is in scope and not live.', UNIT),
+    ex('x3_b', '3 b)',
+       pq(Deref('q')), 'UURAAA',
+       'At the move of p, K = ∅ and F(Γ, K) = ∅: the move is accepted at stage 3. Stage 2 keeps shr p in force and rejects.'),
+    ex('x3_c', '3 c)',
+       pq(Let('s', Var('r'), Deref('q'))), 'UURRRR',
+       'At the move of p, K = {r} and F(Γ, K) = {shr p}: one later use of r keeps the loan in force at stage 3.'),
+    ex('x4_a', '4 a)',
+       x42(Seq(Call('inspect', Borrow('shr', 'x')), Let('w', Borrow('mut', 'x'), SetDeref('w', Int(0))))), 'UUUAAA',
+       'At &mut x, Π = ∅ and K = ∅: no loan is in force.', UNIT, ('inspect',)),
+    ex('x4_b', '4 b)',
+       x42(Let('r', Borrow('mut', 'x'), Call('both', Var('r'), Borrow('mut', 'x')))), 'UUUARR',
+       'While &mut x is checked, the first argument is pending with type &{mut x} mut int: at stage 4, F = {mut x}.',
+       UNIT, ('both',)),
+    ex('x4_c', '4 c)',
+       x42(Let('y', Int(0), Let('r', Borrow('mut', 'x'), Call('both', Var('r'), Borrow('mut', 'y'))))), 'UUUAAA',
+       'The pending value carries mut x; the borrow is of y, which is unborrowed.', UNIT, ('both',)),
+    ex('x5_a', '5 a)',
+       x42(Let('r', Call('same', Borrow('shr', 'x')), Let('w', Borrow('mut', 'x'), Deref('r')))), 'UUUUUR',
+       'θ(ρ) = {shr x}: r has type &{shr x} int and is live at &mut x, so F = {shr x}.', sigs=('same',)),
+]
+EXERCISE_TITLES = {'1': 'Exercise 1: environments along a sequence of moves', '2': 'Exercise 2: the first failing premise',
+                   '3': 'Exercise 3: live variables and loans in force', '4': 'Exercise 4: pending values',
+                   '5': 'Exercise 5: signatures'}
+for e in EXERCISES: e['group'] = EXERCISE_TITLES[e['key'][1]]
+
 VERDICT = {'own': 'R', 'shape': 'S', 'unsupported': 'U'}
 
 def run(example, n):
@@ -104,6 +160,6 @@ def run(example, n):
     return {'verdict': verdict, 'message': message, 'trace': checker.trace}
 
 if __name__ == '__main__':
-    for e in EXAMPLES:
+    for e in EXAMPLES + EXERCISES:
         actual = ''.join(run(e, n)['verdict'] for n in range(6))
         print(f"{e['key']:20} {actual}  expected {e['expected']}  {'ok' if actual == e['expected'] else 'DIFFERENT'}")

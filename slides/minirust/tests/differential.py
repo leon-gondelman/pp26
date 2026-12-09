@@ -1,4 +1,5 @@
 """Comparison of stage 5 with rustc on the example programs.   python3 -m tests.differential
+The same on the programs of the exercise sheet:                python3 -m tests.differential --exercises
 
 Each example is translated to a Rust file (the functions of Σ that it calls,
 then the program as the body of a function) and compiled without being run.
@@ -23,15 +24,16 @@ def main():
     rustc = shutil.which('rustc')
     if not rustc:
         print('not run: rustc is not installed'); return 2
+    programs, word = (EXERCISES, 'exercise programs') if '--exercises' in sys.argv else (EXAMPLES, 'examples')
     different = 0
     with tempfile.TemporaryDirectory() as folder:
-        for e in EXAMPLES:
+        for e in programs:
             ok, stderr = rustc_accepts(rustc, rust_source(e), folder)
             mini = run(e, 5)['verdict']
             same = (mini == 'A') == ok
             print(f"{e['key']:20} stage 5: {mini}   rustc: {'A' if ok else 'R'}   {'agree' if same else 'DIFFERENT'}")
             if not same: different += 1; print(stderr)
-    print(f'{len(EXAMPLES) - different} of {len(EXAMPLES)} examples agree with rustc')
+    print(f'{len(programs) - different} of {len(programs)} {word} agree with rustc')
     return 1 if different else 0
 
 if __name__ == '__main__':

@@ -26,13 +26,13 @@ def verdict(source, n=5, sigs=SIGS):
 
 class Regression(unittest.TestCase):
     def test_stage_matrix(self):
-        for e in EXAMPLES:
+        for e in EXAMPLES + EXERCISES:
             for n, want in enumerate(e['expected']):
                 with self.subTest(example=e['key'], stage=n):
                     self.assertEqual(run(e, n)['verdict'], want)
 
     def test_parser_round_trip(self):
-        for e in EXAMPLES:
+        for e in EXAMPLES + EXERCISES:
             with self.subTest(example=e['key']):
                 again = {**e, 'e': parse(show(e['e']))}
                 self.assertEqual(''.join(run(again, n)['verdict'] for n in range(6)), e['expected'])
