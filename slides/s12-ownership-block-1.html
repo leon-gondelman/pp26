@@ -1521,8 +1521,13 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 /* a table row that is a fragment not yet shown draws no rule */
 .reveal table tr.fragment:not(.visible) > :is(td, th) { border-color: transparent; }
 /* the playground itself on a slide: the page in a frame, enlarged to the text size of the deck */
-.reveal .s12-play { height: 590px; margin: 0 0 32px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 8px; background: #fff; }
-.reveal .s12-play iframe { display: block; width: 80%; height: 80%; max-width: none; max-height: none; border: 0; transform: scale(1.25); transform-origin: 0 0; }
+.reveal .s12-play { position: relative; height: 590px; margin: 0 0 28px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 8px; background: #f6f7f9; }
+.reveal .s12-play iframe { display: block; max-width: none; max-height: none; border: 0; transform-origin: 0 0; }
+.reveal .s12-play .s12-full { position: absolute; top: 10px; right: 10px; z-index: 2; font-family: "Fira Sans", sans-serif; font-size: 22px; font-weight: 500; line-height: 1.25; color: var(--accent); background: #fff; border: 1.5px solid var(--accent); border-radius: 5px; padding: 2px 12px 3px; cursor: pointer; }
+.reveal .s12-play .s12-full:hover { background: var(--accent); color: #fff; }
+.s12-play:fullscreen { height: 100vh; border: 0; border-radius: 0; background: #fff; }
+.reveal #b1-checker .swap.s12-say { min-height: 0; margin-bottom: 0; }
+.reveal #b1-checker .swap.s12-say > p { white-space: nowrap; text-wrap: nowrap; }
 </style>
 <div id="toc" hidden><h3>Parts</h3><ol id="toc-list"></ol></div>
 <div class="reveal"><div class="slides">
@@ -1684,11 +1689,39 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
 <section id="b1-checker">
   <h2>the Python type checker of the&nbsp;lecture</h2>
   <a class="apx" href="#/b1-apx-structure" data-tip="the checker in detail: structure, validation, playground">appendix</a>
-  <div class="s12-play"><iframe src="minirust/playground/index.html" onload="var w=this.contentWindow;setTimeout(function(){w.scrollTo(0,0)},500)" title="The mini-Rust playground: a program, the verdicts of the six checkers and the derivation tree of one of them"></iframe></div>
+  <div class="s12-play"><button type="button" class="s12-full" onclick="s12Full(this.parentNode)">full&nbsp;screen</button><iframe src="minirust/playground/index.html" onload="s12Play(this)" title="The mini-Rust playground: a program, the verdicts of the six checkers and the derivation tree of one of them"></iframe></div>
+  <script>
+  /* the playground in its frame: the whole page is shown, reduced to fit; the button shows it full screen at its own size */
+  function s12Fit(f) {
+    var box = f.parentNode, d = f.contentDocument;
+    if (!d || !d.documentElement) return;
+    if (document.fullscreenElement === box) { f.style.cssText = 'width:100%;height:100%;transform:none;margin:0'; return; }
+    var bw = box.clientWidth, bh = box.clientHeight, best = null;
+    [1280, 1500, 1750, 2000, 2300].forEach(function (W) {
+      f.style.width = W + 'px'; f.style.height = '3000px';
+      var m = d.querySelector('main'), H = Math.ceil(m.getBoundingClientRect().bottom + d.defaultView.scrollY) + 16, k = Math.min(bw / W, bh / H);
+      if (!best || k > best.k) best = { W: W, H: H, k: k };
+    });
+    f.style.width = best.W + 'px'; f.style.height = best.H + 'px';
+    f.style.transform = 'scale(' + best.k + ')';
+    f.style.marginLeft = Math.max(0, (bw - best.W * best.k) / 2) + 'px';
+    f.contentWindow.scrollTo(0, 0);
+  }
+  function s12Play(f) {
+    var later = function () { [60, 400, 1200].forEach(function (t) { setTimeout(function () { s12Fit(f); }, t); }); };
+    s12Fit(f); later(); setTimeout(later, 2000);
+    f.contentDocument.addEventListener('click', later); f.contentDocument.addEventListener('change', later);
+    document.addEventListener('fullscreenchange', later);
+    if (window.Reveal) Reveal.on('slidechanged', later);
+  }
+  function s12Full(box) {
+    if (document.fullscreenElement) document.exitFullscreen(); else box.requestFullscreen();
+  }
+  </script>
   <div class="swap s12-say">
     <p class="fragment current-visible" data-fragment-index="0"><a class="cite" href="minirust/playground/index.html" target="_blank" rel="noopener">the playground</a>: the verdict of every checker on one program, and the derivation&nbsp;tree</p>
     <p class="fragment current-visible" data-fragment-index="1">one Python class per checker, each extending the one&nbsp;before</p>
-    <p class="fragment current-visible" data-fragment-index="2">from the first rule on, a button at the bottom right of a slide opens the code of its&nbsp;rule</p>
+    <p class="fragment current-visible" data-fragment-index="2">on each slide with a rule, a button at the bottom right opens the code of the&nbsp;rule</p>
     <p class="fragment" data-fragment-index="3"><a class="cite" href="minirust/index.html" target="_blank" rel="noopener">the checker, stage by stage</a>: each rule and its&nbsp;code</p>
   </div>
   

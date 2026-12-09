@@ -1521,8 +1521,13 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 /* a table row that is a fragment not yet shown draws no rule */
 .reveal table tr.fragment:not(.visible) > :is(td, th) { border-color: transparent; }
 /* the playground itself on a slide: the page in a frame, enlarged to the text size of the deck */
-.reveal .s12-play { height: 590px; margin: 0 0 32px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 8px; background: #fff; }
-.reveal .s12-play iframe { display: block; width: 80%; height: 80%; max-width: none; max-height: none; border: 0; transform: scale(1.25); transform-origin: 0 0; }
+.reveal .s12-play { position: relative; height: 590px; margin: 0 0 28px; overflow: hidden; border: 1.5px solid var(--rule); border-radius: 8px; background: #f6f7f9; }
+.reveal .s12-play iframe { display: block; max-width: none; max-height: none; border: 0; transform-origin: 0 0; }
+.reveal .s12-play .s12-full { position: absolute; top: 10px; right: 10px; z-index: 2; font-family: "Fira Sans", sans-serif; font-size: 22px; font-weight: 500; line-height: 1.25; color: var(--accent); background: #fff; border: 1.5px solid var(--accent); border-radius: 5px; padding: 2px 12px 3px; cursor: pointer; }
+.reveal .s12-play .s12-full:hover { background: var(--accent); color: #fff; }
+.s12-play:fullscreen { height: 100vh; border: 0; border-radius: 0; background: #fff; }
+.reveal #b1-checker .swap.s12-say { min-height: 0; margin-bottom: 0; }
+.reveal #b1-checker .swap.s12-say > p { white-space: nowrap; text-wrap: nowrap; }
 </style>
 <div id="toc" hidden><h3>Parts</h3><ol id="toc-list"></ol></div>
 <div class="reveal"><div class="slides">
