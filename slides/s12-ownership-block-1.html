@@ -1623,7 +1623,7 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
   <ul class="wide">
     <li class="fragment">each error can be found by an analysis, and <code>gcc</code> finds the three when it reads the whole program: one file, or every file at link&nbsp;time</li>
     <li class="fragment">such an analysis is <span class="hl">not modular</span>: it reads the body of every function called, it is done again when one body changes, and a library without its source escapes&nbsp;it</li>
-    <li class="fragment">a modular check reads one function and the types of the others; the types of C say nothing about what a function does with a&nbsp;pointer</li>
+    <li class="fragment">a modular check reads one function and the contracts (i.e. types) of the others; the types of C say nothing about what a function does with a&nbsp;pointer</li>
   </ul>
   
 </section>
