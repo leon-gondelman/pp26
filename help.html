@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help with the mini-projects - PP26</title>
+<meta name="description" content="This course examines key design decisions and major differences between programming languages, focusing on characteristics such as state, control flow, process communication, data ">
+<meta name="theme-color" content="#211a52">
+<meta property="og:title" content="Help with the mini-projects - PP26">
+<meta property="og:description" content="This course examines key design decisions and major differences between programming languages, focusing on characteristics such as state, control flow, process communication, data ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://homes.cs.aau.dk/~lego/pp26/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23211a52'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EPP%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/inter-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>/* before paint: a stored choice wins, otherwise the system decides */
+(function(){try{var t=localStorage.getItem("pp-theme");
+if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}
+if(/[?&]palette=old/.test(location.search))document.documentElement.classList.add("pal-old")})();</script>
+<body>
+<aside class="rail" id="rail">
+  <a class="brand" href="index.html">
+    <span class="monogram" aria-hidden="true">PP</span>
+    <b>Programming<br>Paradigms</b>
+  </a>
+  <p class="brand-sub">SW7 &middot; Autumn 2026 &middot; AAU Copenhagen</p>
+  <nav aria-label="Course"><ul><li><a href="index.html">Overview</a></li><li><a href="index.html#sessions">Schedule</a></li><li><a href="exam.html">Exam format</a></li><li><a href="miniprojects.html">Mini-projects</a></li><li><a href="index.html#materials">Materials</a></li><li><a href="https://www.moodle.aau.dk/course/view.php?id=60967">Moodle ↗</a></li><li><a href="https://github.com/leon-gondelman/pp26">Repository ↗</a></li></ul></nav>
+  <p class="railhead">Sessions</p>
+  <nav aria-label="Sessions"><ol class="railsessions"><li><a href="s1.html"><span class="n">01</span><span>Intro</span></a></li><li><a href="s2.html"><span class="n">02</span><span>Persistent and Ephemeral Data Structures</span></a></li><li><a href="s3.html"><span class="n">03</span><span>Algebraic Data Types and Objects</span></a></li><li><a href="s4.html"><span class="n">04</span><span>Functional Programming and Control</span></a></li><li><a href="s5.html"><span class="n">05</span><span>Functions as Values: Iterators and Streams</span></a></li><li><a href="s6.html"><span class="n">06</span><span>Asynchronous Programming</span></a></li><li><a href="s7.html"><span class="n">07</span><span>Multi-Threading</span></a></li><li><a href="s8.html"><span class="n">08</span><span>Message Passing</span></a></li><li><a href="s9.html"><span class="n">09</span><span>Failure and Recovery</span></a></li><li><a href="s10.html"><span class="n">10</span><span>Static Type Systems</span></a></li><li><a href="s11.html"><span class="n">11</span><span>Polymorphism</span></a></li><li><a href="help.html" aria-current='page'><span class="n">_</span><span>Help with the mini-projects</span></a></li><li><a href="s12.html"><span class="n">12</span><span>Advanced Type Systems II: Ownership</span></a></li></ol></nav>
+  <div class="railfoot">
+    <a class="aaumark" href="https://www.en.aau.dk/">
+      <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aalborg University" focusable="false"><path d="M56.913 45.79c-1.532-.698-3.072-.989-5.688-2.844-6.654-4.72-9.649-10.186-5.388-21.751 2.459-6.671 3.464-11.579 3.319-18.053-.082-.064-.406-.277-.483-.341-1.326 8.045-3.543 12.011-8.535 20.115-11.296 18.345-.675 29.574 4.344 33.605 4.99-2.878 9.253-7.061 12.431-12.222a29.9 29.9 0 0 1-.0-.0Z"/><path d="M44.807 3.108a44 44 0 0 0-.586-.312c-2.86 7.061-6.717 10.696-13.34 16.028-14.096 11.348-12.242 24.428-6.037 34.673a29.9 29.9 0 0 0 9.219.219c-5.916-9.028-8.436-19.409 1.243-31.63 5.75-7.262 8.16-11.708 9.501-18.978Z"/><path d="M42.83 2.093A30 30 0 0 0 30.001 0C13.432 0 0 13.432 0 30c0 7.61 2.834 14.558 7.503 19.845.363-14.55 4.184-21.62 17.203-28.462 8.876-4.665 14.2-8.256 18.124-19.29Z"/></svg><span>Aalborg University Copenhagen</span>
+    </a>
+    A.&nbsp;C. Meyers V&aelig;nge 15, 2450 Copenhagen SV<br>Room 2.2.120
+  </div>
+</aside>
+<main>
+  <div class="topbar">
+    <button class="menu" type="button" aria-label="Menu" aria-controls="rail" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="tbbrand" href="index.html">Programming Paradigms</a>
+    <span class="where">Wed 25 November 2026</span>
+    <nav><a href="https://github.com/leon-gondelman/pp26">Repository</a><a href="https://www.moodle.aau.dk/course/view.php?id=60967">Moodle</a>
+      <button class="theme" type="button" aria-label="Colour theme: Auto" title="Colour theme: Auto">
+        <span data-t="auto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg></span><span data-t="light"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4"/></g></svg></span><span data-t="dark"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8z" fill="currentColor"/></svg></span>
+      </button>
+    </nav>
+  </div>
+  <div class="inner">
+
+<p class="crumb"><a href="index.html">&larr; all sessions</a></p>
+<section class="hero with-art" id="top">
+  <div class="text">
+  <p class="dim"></p>
+  <h1>Help with the mini-projects</h1>
+  <p class="stl">questions on the mini-projects, group by group</p>
+  <p class="lead">On Wednesday 25 November, the session will be help with the mini-projects: no lecture and no lab. Help is available from 12:15 to 13:00 and from 14:00 to 15:45, in room 2.2.120, the group rooms and the common space near it, for any question on the code or the report.</p>
+  </div>
+  <figure class="art"><img src="art/layers.jpg" width="640" height="640" alt=""></figure>
+</section>
+
+
+  </div>
+  <footer class="site">
+    <div class="colophon">
+      <span class="aaulogo"><svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aalborg University" focusable="false"><path d="M56.913 45.79c-1.532-.698-3.072-.989-5.688-2.844-6.654-4.72-9.649-10.186-5.388-21.751 2.459-6.671 3.464-11.579 3.319-18.053-.082-.064-.406-.277-.483-.341-1.326 8.045-3.543 12.011-8.535 20.115-11.296 18.345-.675 29.574 4.344 33.605 4.99-2.878 9.253-7.061 12.431-12.222a29.9 29.9 0 0 1-.0-.0Z"/><path d="M44.807 3.108a44 44 0 0 0-.586-.312c-2.86 7.061-6.717 10.696-13.34 16.028-14.096 11.348-12.242 24.428-6.037 34.673a29.9 29.9 0 0 0 9.219.219c-5.916-9.028-8.436-19.409 1.243-31.63 5.75-7.262 8.16-11.708 9.501-18.978Z"/><path d="M42.83 2.093A30 30 0 0 0 30.001 0C13.432 0 0 13.432 0 30c0 7.61 2.834 14.558 7.503 19.845.363-14.55 4.184-21.62 17.203-28.462 8.876-4.665 14.2-8.256 18.124-19.29Z"/></svg></span>
+      <span class="who"><b>Aalborg University Copenhagen</b>A.&nbsp;C. Meyers V&aelig;nge 15, 2450 Copenhagen SV<br>Room 2.2.120</span>
+    </div>
+    <p class="meta">Programming Paradigms (PP), SW7, autumn 2026. Course material: <a href="https://github.com/leon-gondelman/pp26">GitHub</a>.</p>
+  </footer>
+</main>
+<div class="scrim" aria-hidden="true"></div>
+<script>/* On a phone the rail is a drawer: the square with three lines opens it under the
+   top bar, and the same square, a tap beside it, a link or Escape closes it. */
+(function(){var r=document.documentElement,m=document.querySelector(".topbar .menu"),
+  sc=document.querySelector(".scrim"),rl=document.getElementById("rail");if(!m)return;
+function set(o){r.classList.toggle("navopen",o);m.setAttribute("aria-expanded",o?"true":"false");}
+m.addEventListener("click",function(){set(!r.classList.contains("navopen"));});
+sc.addEventListener("click",function(){set(false);});
+rl.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});
+addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});
+addEventListener("resize",function(){if(innerWidth>980)set(false);});})();</script>
+<script>/* On a phone the rail is a strip: the current session is scrolled into view. */
+(function(){var rl=document.getElementById("rail"),c=rl&&rl.querySelector("ol.railsessions a[aria-current]");
+if(c&&rl.scrollWidth>rl.clientWidth)rl.scrollLeft=c.offsetLeft-rl.clientWidth/3;})();</script>
+<script>/* Auto follows the phone or laptop; Light and Dark override it. */
+(function(){var r=document.documentElement,b=document.querySelector(".theme");
+function show(){var t=r.dataset.theme||"auto",l="Colour theme: "+{auto:"Auto",light:"Light",dark:"Dark"}[t];b.dataset.mode=t;b.setAttribute("aria-label",l);b.title=l;}
+b.addEventListener("click",function(){
+  var next={auto:"light",light:"dark",dark:"auto"}[r.dataset.theme||"auto"];
+  if(next==="auto"){delete r.dataset.theme;try{localStorage.removeItem("pp-theme")}catch(e){}}
+  else{r.dataset.theme=next;try{localStorage.setItem("pp-theme",next)}catch(e){}}
+  show();});
+show();})();</script>
+<script>
+(function(){var K="pp-pos:"+location.pathname,s=null;
+function bars(){var b=0;document.querySelectorAll(".topbar,aside.rail,nav.nside-pane").forEach(function(e){
+  if(getComputedStyle(e).display==="none")return;var r=e.getBoundingClientRect();
+  if(r.top<=b+2&&r.bottom>b&&r.height<innerHeight/2)b=r.bottom;});return b;}
+/* the bars' height as --bars, so that an anchor's scroll-margin-top keeps a section's heading below
+   them; a page opened at a section is moved there again once the measure is known */
+function setBars(){document.documentElement.style.setProperty("--bars",bars()+"px");}
+setBars();addEventListener("resize",setBars);
+if(location.hash){var tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(tgt)requestAnimationFrame(function(){setBars();tgt.scrollIntoView();});}
+/* the place is the last heading above the reading line and the distance below it, so that it
+   holds when the text reflows (a phone turned, a wider window); the heading is found again by its name */
+function heads(){return [].slice.call(document.querySelectorAll("main .inner :is(h2,h3)"));}
+function name(e){return e.textContent.replace(/\s+/g," ").trim();}
+function here(){var t=bars()+24,hs=heads(),h=null;hs.forEach(function(e){if(e.offsetParent!==null&&e.getBoundingClientRect().top<=t)h=e;});
+  if(!h)return {l:"",k:0,d:0};var l=name(h),k=hs.filter(function(e){return name(e)===l;}).indexOf(h);
+  return {l:l,k:k,d:Math.round(scrollY-(h.getBoundingClientRect().top+scrollY))};}
+function save(){if(scrollY<innerHeight*.8)return;var p=here();
+  try{localStorage.setItem(K,JSON.stringify({y:Math.round(scrollY),l:p.l,k:p.k,d:p.d,t:Date.now()}))}catch(e){}}
+/* the heading of the same name, the same one of its namesakes (two blocks may each have a summary) */
+function where(){var h=heads().filter(function(e){return name(e)===s.l;})[s.k||0];
+  return h&&h.offsetParent!==null?h.getBoundingClientRect().top+scrollY+s.d:s.y;}
+var q;addEventListener("scroll",function(){clearTimeout(q);q=setTimeout(save,400);},{passive:true});
+addEventListener("pagehide",save);
+var nv=((performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{}).type;
+if(location.hash||nv==="back_forward"||nv==="reload")return;
+try{s=JSON.parse(localStorage.getItem(K)||"null")}catch(e){}
+if(!s||!(s.y>innerHeight)||Date.now()-s.t>60*864e5)return;
+var n=document.createElement("div");n.className="resume";n.setAttribute("role","status");
+var go=document.createElement("button");go.type="button";go.className="go";
+go.textContent=s.l?"Continue at "+s.l.slice(0,70):"Continue reading";
+var no=document.createElement("button");no.type="button";no.className="no";no.textContent="From the top";
+n.appendChild(go);n.appendChild(no);document.body.appendChild(n);
+function off(){if(n.parentNode)n.remove();}
+go.addEventListener("click",function(){off();scrollTo(0,Math.min(where(),document.documentElement.scrollHeight-innerHeight));});
+no.addEventListener("click",function(){off();try{localStorage.removeItem(K)}catch(e){}});
+setTimeout(off,20000);})();
+</script>
+<script>// Opens a link marked data-applet in a box over the page instead of navigating to it:
+//   <a href="test_yourself.html" data-applet>Test yourself</a>
+// The page is loaded in an iframe with ?embed; it closes the box by posting {applet: "close"}.
+// Escape and a click on the backdrop close it too. Without JavaScript the link still opens the page.
+(() => {
+  const css = `
+  dialog.applet{padding:0;border:0;background:transparent;width:min(980px,100vw);height:min(690px,100vh);max-width:100vw;max-height:100vh;overflow:visible}
+  dialog.applet::backdrop{background:rgba(15,17,21,.45);backdrop-filter:blur(2px)}
+  dialog.applet iframe{width:100%;height:100%;border:0;border-radius:16px;background:#fff;box-shadow:0 20px 60px rgba(15,17,21,.3)}
+  dialog.applet[open]{animation:applet-in .25s ease-out}
+  @keyframes applet-in{from{transform:translateY(12px);opacity:0}}
+  @media (max-width:760px){dialog.applet{width:100vw;height:100vh}dialog.applet iframe{border-radius:0}}`;
+  const style = document.createElement("style"); style.textContent = css; document.head.appendChild(style);
+
+  let dlg = null;
+  function close() { if (dlg) { dlg.close(); dlg.remove(); dlg = null; } }
+  function open(href) {
+    close();
+    dlg = document.createElement("dialog"); dlg.className = "applet";
+    const f = document.createElement("iframe");
+    f.src = href + (href.includes("?") ? "&" : "?") + "embed";
+    f.title = "Applet";
+    dlg.appendChild(f); document.body.appendChild(dlg);
+    dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+    dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+    dlg.showModal(); f.focus();
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-applet]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); open(a.getAttribute("href"));
+  });
+  window.addEventListener("message", e => { if (e.data && e.data.applet === "close") close(); });
+})();
+</script>
+<script>/* The opening's wave. Two thin arcs of the painting, the outer one with its dark
+   dot and its gold dot, the inner one with its small dot and its blue dot, come
+   alive: they lift off the picture and unspiral like a spring, or a dried flower
+   opening in water, while they drift down above the gallery; then each line breaks
+   from its leading end, and every piece that leaves it is a drop that flows down
+   onto one note of the melody, the outer arc onto the upper voice, the inner arc
+   onto the lower one. There is one object throughout: the line is only what has
+   not broken yet. The dots ride on their arcs and fall as the drops nearest them.
+   ppWave(scale, offsetX, offsetY) is called by the opening with the painting's
+   cover fit (picture pixel p is at offset + scale * p on the screen) and returns
+   how long it lasts, in milliseconds. */
+(function () {
+  // the two arcs, in pixels of the 1400 by 1050 painting, traced on a grid at three times the size
+  var OUTER = [[520.7,307.7],[525,300],[536.7,276.7],[553.3,256.7],[573.3,240],[593.3,228.3],[612.7,221.7],[633.3,215],
+               [656.7,212.3],[680,212.7],[700,214.3],[726.7,221.7],[746.7,231.7],[766.7,243.3],[780,251.7]];
+  var INNER = [[570.7,355],[576.7,341.7],[583.3,328.3],[592.3,314.7],[600,303.3],[613.3,288.3],[633.3,270],[653.3,258.3],
+               [673.3,251.7],[700,249.3],[726.7,250.7],[746.7,255],[766.7,261.7],[780,268.3]];
+  // their dots: where they sit on the picture, their radius, their colour
+  var OUTER_DOTS = [{ at: [520.7,307.7], r: 9, c: "#3b3532" }, { at: [612.7,221.7], r: 5.3, c: "#c69240" }];
+  var INNER_DOTS = [{ at: [576.7,341.7], r: 2.7, c: "#48433f" }, { at: [592.3,314.7], r: 4, c: "#5f7489" }];
+  var NS = "http://www.w3.org/2000/svg";
+
+  function resample(p, n) {
+    var d = [0];
+    for (var i = 1; i < p.length; i++) d.push(d[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+    var L = d[d.length - 1], out = [], j = 0;
+    for (var k = 0; k < n; k++) {
+      var s = L * k / (n - 1);
+      while (j < p.length - 2 && d[j + 1] < s) j++;
+      var t = (s - d[j]) / ((d[j + 1] - d[j]) || 1);
+      out.push([p[j][0] + (p[j + 1][0] - p[j][0]) * t, p[j][1] + (p[j + 1][1] - p[j][1]) * t]);
+    }
+    return { pts: out, len: L };
+  }
+  // the direction of each segment of a polyline, unwrapped so that it varies continuously
+  function polar(pts) {
+    var a = [], prev = null;
+    for (var i = 1; i < pts.length; i++) {
+      var t = Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]);
+      if (prev !== null) { while (t - prev > Math.PI) t -= 2 * Math.PI; while (t - prev < -Math.PI) t += 2 * Math.PI; }
+      a.push(t); prev = t;
+    }
+    return a;
+  }
+  function build(start, step, angles) {
+    var out = [start.slice()], x = start[0], y = start[1];
+    for (var i = 0; i < angles.length; i++) { x += step * Math.cos(angles[i]); y += step * Math.sin(angles[i]); out.push([x, y]); }
+    return out;
+  }
+  function path(pts, a, b) {
+    if (b - a < 1) return "";
+    var s = "M" + pts[a][0].toFixed(1) + "," + pts[a][1].toFixed(1);
+    for (var i = a + 1; i <= b; i++) s += "L" + pts[i][0].toFixed(1) + "," + pts[i][1].toFixed(1);
+    return s;
+  }
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function spring(t) { var c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  function clamp(t) { return Math.max(0, Math.min(1, t)); }
+  function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  function mix(a, b, t) { var A = hex(a), B = hex(b); return "rgb(" + A.map(function (x, i) { return Math.round(x + (B[i] - x) * t); }).join(",") + ")"; }
+
+  window.ppWave = function (cs, ox, oy) {
+    var sheet = document.querySelector(".gallery .gslide:first-child svg");
+    if (!sheet) return 0;
+    var frame = sheet.closest(".gimg").getBoundingClientRect();
+    if (frame.bottom < 0 || frame.top > innerHeight) return 0;   // the gallery is not on screen: no wave
+    var notes = [].slice.call(sheet.querySelectorAll("rect[rx]"));
+    function voice(c) {
+      return notes.filter(function (n) { return n.getAttribute("fill") === c; })
+                  .sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+    }
+    var V1 = voice("#1f4e8c"), V2 = voice("#a2540a");
+    if (!V1.length) return 0;
+    notes.forEach(function (n) { n.style.opacity = 0; });
+
+    // the timeline: lift, unspiral while drifting (UNF), break from the leading end (from TB, over SPREAD), flow down (FLY)
+    var N = 160, LIFT = 200, UNF = 1350, TB = 180, SPREAD = 900, FLY = 640, END = TB + SPREAD + FLY + 80;
+    var ov = document.createElementNS(NS, "svg");
+    ov.setAttribute("class", "waves");
+    ov.setAttribute("width", innerWidth); ov.setAttribute("height", innerHeight);
+    ov.style.cssText = "position:fixed;left:0;top:0;z-index:52;pointer-events:none;overflow:visible";
+    document.body.appendChild(ov);
+
+    function screen(p) { return [ox + p[0] * cs, oy + p[1] * cs]; }
+    var x0 = frame.left - frame.width * .5, x1 = frame.right - frame.width * .04;
+    // where each arc has opened to when it breaks: a long gentle arch above the frame
+    var strokes = [
+      { src: OUTER, dots: OUTER_DOTS, color: "#5a4c42", w: 1.35 * cs, notes: V1, land: "#1f4e8c",
+        start: [x0, frame.top - 44], span: x1 - x0, arch: .17, delay: 0 },
+      { src: INNER, dots: INNER_DOTS, color: "#7f8186", w: 1.1 * cs, notes: V2, land: "#a2540a",
+        start: [x0 + 50, frame.top - 16], span: x1 - x0 - 70, arch: .13, delay: 90 }
+    ];
+    strokes.forEach(function (s) {
+      var r = resample(s.src.map(screen), N);
+      s.from = r.pts;
+      s.ang = polar(s.from);
+      s.step0 = r.len / (N - 1); s.step1 = s.span / (N - 1);
+      var mean = s.ang.reduce(function (a, b) { return a + b; }, 0) / s.ang.length;
+      s.goal = s.ang.map(function (_, i) {
+        var g = -s.arch + 2 * s.arch * i / (s.ang.length - 1);
+        return g + 2 * Math.PI * Math.round((mean - g) / (2 * Math.PI));   // unwind the short way
+      });
+      s.mid = Math.floor(N / 2);
+      s.a0 = s.from[s.mid];
+      s.a1 = build(s.start, s.step1, s.goal)[s.mid];
+      s.line = document.createElementNS(NS, "path");    // the part not yet broken
+      s.bead = document.createElementNS(NS, "path");    // the short stretch at the front, breaking
+      [s.line, s.bead].forEach(function (el) {
+        el.setAttribute("fill", "none"); el.setAttribute("stroke", s.color); el.setAttribute("stroke-width", s.w);
+        el.setAttribute("stroke-linecap", "round"); el.setAttribute("stroke-linejoin", "round");
+        ov.appendChild(el);
+      });
+      s.bead.setAttribute("stroke-dasharray", (1.2 * s.w).toFixed(1) + " " + (2.6 * s.w).toFixed(1));
+      // the dots, placed on the arc where they sit in the picture
+      s.dotEls = s.dots.map(function (d) {
+        var p = screen(d.at), best = 0, bd = 1e9;
+        s.from.forEach(function (q, i) { var dd = Math.hypot(q[0] - p[0], q[1] - p[1]); if (dd < bd) { bd = dd; best = i; } });
+        var c = document.createElementNS(NS, "circle");
+        c.setAttribute("r", d.r * cs); c.setAttribute("fill", d.c);
+        ov.appendChild(c);
+        return { el: c, i: best, r: d.r * cs, color: d.c };
+      });
+      // one drop per note; drop k is the piece of line at k/(count-1) of its length
+      s.drops = s.notes.map(function (n, k) {
+        var u = s.notes.length > 1 ? k / (s.notes.length - 1) : 0, rr = n.getBoundingClientRect();
+        return { note: n, u: u, i: Math.round(u * (N - 1)), to: [rr.left + rr.width / 2, rr.top + rr.height / 2] };
+      });
+      s.dotEls.forEach(function (d) {
+        var best = null, bd = 1e9;
+        s.drops.forEach(function (q) { var dd = Math.abs(q.i - d.i); if (!q.dot && dd < bd) { bd = dd; best = q; } });
+        if (best) { best.dot = d; best.i = d.i; }
+      });
+      s.drops.forEach(function (q) {
+        if (q.dot) { q.el = q.dot.el; q.r0 = q.dot.r; q.c0 = q.dot.color; }
+        else {
+          q.el = document.createElementNS(NS, "circle"); q.el.style.display = "none";
+          q.r0 = Math.max(1.8, s.w * 1.3); q.c0 = s.color; q.el.setAttribute("r", q.r0);
+          ov.appendChild(q.el);
+        }
+      });
+    });
+
+    var dropR = 2.6, t0 = null, live = true;
+    function step(now) {
+      if (t0 === null) t0 = now;
+      var t = now - t0;
+      // lift: a soft shadow comes up under the arcs, as if they rose off the paper
+      var lift = clamp(t / LIFT);
+      ov.style.filter = "drop-shadow(0 " + (5 * lift).toFixed(1) + "px " + (7 * lift).toFixed(1) + "px rgba(15,17,21," + (.2 * lift).toFixed(2) + "))";
+      strokes.forEach(function (s) {
+        var tt = t - s.delay, p = clamp((tt - LIFT * .5) / UNF);
+        // unspiral: the bends relax one after another, from the tip back to the root, with a spring's overshoot
+        var M = s.ang.length;
+        var ang = s.ang.map(function (a, i) {
+          var d = (1 - i / (M - 1)) * .42, r = clamp((p - d) / .58);
+          return a + (s.goal[i] - a) * (r > 0 ? spring(r) : 0);
+        });
+        var shape = build([0, 0], s.step0 + (s.step1 - s.step0) * ease(p), ang);
+        // drift: the middle of the arc floats down along a sagging path to its place above the frame
+        var e = ease(p), sag = 26 * Math.sin(Math.PI * e);
+        var cx = s.a0[0] + (s.a1[0] - s.a0[0]) * e, cy = s.a0[1] + (s.a1[1] - s.a0[1]) * e + sag;
+        var dx = cx - shape[s.mid][0], dy = cy - shape[s.mid][1];
+        var pts = shape.map(function (q) { return [q[0] + dx, q[1] + dy]; });
+        // break: a front runs along the line; behind it the line is gone, just ahead of it it beads
+        var f = clamp((tt - TB) / SPREAD), front = Math.round(f * (N - 1)), beadTo = Math.min(N - 1, front + 10);
+        if (f > 0) {
+          s.bead.setAttribute("d", path(pts, front, beadTo));
+          s.line.setAttribute("d", path(pts, beadTo, N - 1));
+        } else {
+          s.bead.setAttribute("d", "");
+          s.line.setAttribute("d", path(pts, 0, N - 1));
+        }
+        // the dots ride on the line until they leave it
+        s.dotEls.forEach(function (d) {
+          if (d.gone) return;
+          d.el.setAttribute("cx", pts[d.i][0].toFixed(1)); d.el.setAttribute("cy", pts[d.i][1].toFixed(1));
+        });
+        // each drop leaves the line when the front reaches it, then flows down onto its note
+        s.drops.forEach(function (q) {
+          if (q.landed) return;
+          if (!q.from) {
+            if (f * (N - 1) < q.i || f === 0) return;
+            q.from = pts[q.i].slice(); q.t0 = tt; q.el.style.display = "";
+            if (q.dot) q.dot.gone = true;
+          }
+          var k = (tt - q.t0) / FLY;
+          if (k >= 1) {
+            q.landed = true; q.el.remove();
+            q.note.style.transformBox = "fill-box"; q.note.style.transformOrigin = "center";
+            q.note.animate([{ opacity: 0, transform: "scaleY(.2)" }, { opacity: 1, transform: "none" }],
+                           { duration: 240, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+            return;
+          }
+          var sx = 1 - Math.pow(1 - k, 2), sy = k * k, rise = 10 * 4 * k * (1 - k);
+          q.el.setAttribute("cx", (q.from[0] + (q.to[0] - q.from[0]) * sx).toFixed(1));
+          q.el.setAttribute("cy", (q.from[1] + (q.to[1] - q.from[1]) * sy - rise).toFixed(1));
+          q.el.setAttribute("r", (q.r0 + (dropR - q.r0) * Math.min(1, k * 1.8)).toFixed(2));
+          q.el.setAttribute("fill", mix(q.c0, s.land, Math.min(1, k * 1.5)));
+        });
+      });
+      if (!live) return;
+      if (t < END) requestAnimationFrame(step);
+      else finish();
+    }
+    function finish() {
+      if (!ov.parentNode) return;
+      notes.forEach(function (n) { n.style.opacity = 1; });
+      ov.remove();
+    }
+    // ?wavet=<ms> in the address freezes the wave at that moment, for checking it by eye
+    var frozen = /[?&]wavet=(\d+)/.exec(location.search);
+    if (frozen) {
+      live = false;
+      var target = +frozen[1];
+      for (var tt = 0; tt <= target; tt += 16) step(tt === 0 ? 0 : tt);   // walk up to the moment, so drops leave in order
+      return END;
+    }
+    requestAnimationFrame(step);
+    setTimeout(finish, END + 400);   // a page in the background never stays half drawn
+    return END;
+  };
+})();
+
+// with ?wavet=<ms>, draw the wave at that moment over the page as it is, for checking
+(function () {
+  if (!/[?&]wavet=\d+/.test(location.search)) return;
+  addEventListener("load", function () {
+    scrollTo(0, 0);
+    var W0 = 1400, H0 = 1050, cs = Math.max(innerWidth / W0, innerHeight / H0);
+    window.ppWave(cs, (innerWidth - W0 * cs) / 2, (innerHeight - H0 * cs) / 2);
+  });
+})();
+</script>
+<script>/* The index's screens, on a desktop: the wheel, the arrows, Page Up and Down, the
+   space bar and the round button move a whole screen, eased in and out; a screen
+   taller than the window is scaled to fit it; the page opens at the last screen seen.
+   The gallery turns every six seconds. */
+(function(){var s=[].slice.call(document.querySelectorAll(".screen"));if(!s.length)return;
+var K="pp-screen",bar=document.querySelector(".topbar"),busy=false,lock=0;
+function desk(){return innerWidth>980;}
+function barH(){return bar?bar.offsetHeight:0;}
+function topOf(x){return x.getBoundingClientRect().top+scrollY-barH();}
+function idx(){var i=0;s.forEach(function(x,k){if(x.getBoundingClientRect().top-barH()<=innerHeight*.35)i=k;});return i;}
+function fit(){var room=innerHeight-barH();s.forEach(function(x){var f=x.querySelector(".fit");if(!f)return;f.style.zoom=1;
+  if(!desk())return;var cs=getComputedStyle(x),h=f.scrollHeight,r=room-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  /* scaled down only as far as letters of 14.5 px; past that the screen keeps its size */
+  var px=parseFloat(getComputedStyle(document.documentElement).fontSize);
+  if(h>r)f.style.zoom=r/h*px>=14.5?r/h:1;});}
+/* a screen still taller than the window scrolls inside, up to its edge and no further;
+   the next gesture or key then moves to the next screen */
+function room(){return innerHeight-barH();}
+function cur(){var c=0,b=barH();s.forEach(function(x,k){if(x.getBoundingClientRect().top<=b+2)c=k;});return c;}
+function inside(dir){var r=s[cur()].getBoundingClientRect();if(r.height<=room()+2)return false;
+  return dir>0?r.bottom>innerHeight+2:r.top<barH()-2;}
+function within(d){var r=s[cur()].getBoundingClientRect();
+  scrollBy(0,d>0?Math.min(d,r.bottom-innerHeight):Math.max(d,r.top-barH()));}
+var still=matchMedia("(prefers-reduced-motion: reduce)");
+function ease(t){return 1-Math.pow(1-t,3.2);}
+function go(k,dir){k=Math.max(0,Math.min(s.length-1,k));var from=scrollY,to=Math.round(topOf(s[k]));
+  /* moving up onto a screen taller than the window shows its end, the part next to where we were */
+  var hk=s[k].getBoundingClientRect().height;if(dir<0&&hk>room()+2)to=Math.round(to+hk-room());
+  if(Math.abs(to-from)<2)return;busy=true;
+  if(still.matches){scrollTo(0,to);busy=false;remember();return;}
+  var d=Math.min(720,Math.max(430,Math.abs(to-from)*.5)),t0=null;
+  function step(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/d);scrollTo(0,from+(to-from)*ease(p));
+    if(p<1)requestAnimationFrame(step);else{busy=false;lock=Date.now()+140;remember();}}
+  requestAnimationFrame(step);}
+function remember(){try{localStorage.setItem(K,s[idx()].id)}catch(e){}}
+/* inside the last screen, longer than the window, the page scrolls as usual */
+function free(dir){var i=idx(),last=s.length-1;if(i<last)return false;var t=topOf(s[last]);
+  return dir>0||scrollY>t+2;}
+/* one gesture moves one screen. A trackpad or a Magic Mouse starts with steps of a pixel or two
+   and goes on sending events for a second after the fingers leave (inertia): the gesture's
+   movement is added up and the screen moves once it passes 40 px, a wheel's click at once.
+   A gesture ends after 200 ms without events, or when the fingers push again (inertia only
+   slows down: a step half as large again as the one before is a new swipe); one that has
+   scrolled inside a tall screen up to its edge stops there and does not move on */
+var lastW=0,acc=0,done=false,stepped=false,stepAt=0,lastD=0;
+/* a box that scrolls by itself (the rail of sessions in a short window, a long code box) keeps
+   the wheel while the pointer is over it */
+function scroller(el){for(;el&&el!==document.body&&el.nodeType===1;el=el.parentElement){var cs=getComputedStyle(el);
+  if(/auto|scroll/.test(cs.overflowY)&&el.scrollHeight>el.clientHeight+1)return el;}return null;}
+addEventListener("wheel",function(e){if(!desk()||e.ctrlKey||R.classList.contains("splashing"))return;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||scroller(e.target))return;
+  var dir=e.deltaY>0?1:-1,d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?room():1),now=Date.now(),a=Math.abs(d);
+  if(now-lastW>200||(done||stepped)&&now-stepAt>300&&a>=10&&a>lastD*1.5){acc=0;done=stepped=false;}lastW=now;lastD=a;
+  if(stepped||busy){e.preventDefault();return;}   /* the screen has moved: the rest of the gesture is spent */
+  if(free(dir))return;e.preventDefault();
+  if(inside(dir)){within(d);done=true;stepAt=now;return;}
+  if(done||now<lock)return;
+  if(acc*dir<0)acc=0;acc+=d;if(Math.abs(acc)<40)return;
+  stepped=true;stepAt=now;acc=0;go(idx()+dir,dir);},{passive:false});
+addEventListener("keydown",function(e){if(!desk()||e.altKey||e.ctrlKey||e.metaKey||R.classList.contains("splashing"))return;
+  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)))return;
+  var k=e.key,dir=0;if(k==="ArrowDown"||k==="PageDown"||(k===" "&&!e.shiftKey))dir=1;
+  else if(k==="ArrowUp"||k==="PageUp"||(k===" "&&e.shiftKey))dir=-1;
+  else if(k==="Home"){e.preventDefault();go(0);return;}else if(k==="End"){e.preventDefault();go(s.length-1);return;}
+  if(!dir)return;if(free(dir)&&k!=="PageUp"&&k!=="PageDown")return;e.preventDefault();
+  if(inside(dir)&&!busy){within(dir*(/^Arrow/.test(k)?60:room()*.85));return;}if(!busy)go(idx()+dir,dir);});
+document.querySelectorAll(".nextscreen").forEach(function(b){b.addEventListener("click",function(){
+  go(s.indexOf(b.closest(".screen"))+1);});});
+var t;addEventListener("scroll",function(){if(busy)return;clearTimeout(t);t=setTimeout(remember,250);},{passive:true});
+function back(){if(!desk()||location.hash||document.documentElement.classList.contains("splashing"))return;try{var id=localStorage.getItem(K),el=id&&document.getElementById(id);
+  if(el&&el!==s[0])scrollTo(0,Math.round(topOf(el)));}catch(e){}}
+function align(){var h=s[0],b=h.querySelector(".nextscreen"),row=h.querySelector("ul.early li");if(!b)return;
+  if(!row||!desk()){b.style.top="";b.style.bottom="";return;}
+  var r=row.getBoundingClientRect(),z=h.getBoundingClientRect();b.style.bottom="auto";
+  b.style.top=Math.round(r.top+r.height/2-z.top-b.offsetHeight/2)+"px";}
+var fit0=fit;fit=function(){fit0();align();};
+/* the opening: the painting, then the zoom into the first screen */
+var R=document.documentElement,sp=document.querySelector(".splash");
+function opening(){if(!R.classList.contains("splashing")||!sp)return;
+  var img=sp.querySelector("img"),tt=sp.querySelector(".splash-t"),
+      mh=document.querySelector("#top figure.masthead img"),h1=document.querySelector("#top .hero h1"),gone=false;
+  scrollTo(0,0);
+  function go(){if(gone)return;gone=true;removeEventListener("wheel",stop,{passive:false});removeEventListener("keydown",go);
+    scrollTo(0,0);   /* measured from the top, whatever the browser restored */
+    /* each text travels from where its letters are to where the page's letters are:
+       measured on the text itself, scaled by the ratio of the two widths */
+    function txt(el){var r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect();}
+    function fly(from,to,E,D){var s0=from.getBoundingClientRect(),a0=txt(from),b0=txt(to),k=b0.width/a0.width,
+        tx=b0.left-s0.left-k*(a0.left-s0.left),ty=b0.top-s0.top-k*(a0.top-s0.top);
+      from.animate([{transform:"none"},{transform:"translate("+tx+"px,"+ty+"px) scale("+k+")",
+        color:getComputedStyle(to).color,textShadow:"0 0 0 transparent"}],{duration:D,easing:E,fill:"forwards"});}
+    var a=mh.getBoundingClientRect(),E="cubic-bezier(.65,0,.25,1)",D=1300,sub=document.querySelector("#top .hero .sub");
+    img.animate([{left:"0px",top:"0px",width:innerWidth+"px",height:innerHeight+"px",borderRadius:"0px"},
+                 {left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",borderRadius:"12px"}],
+                {duration:D,easing:E,fill:"forwards"});
+    var vl=sp.querySelector(".veil");if(vl)vl.animate([{opacity:1},{opacity:0}],{duration:D*.45,fill:"forwards"});
+    fly(tt.querySelector("h1"),h1,E,D);
+    /* the wave: the spiral's two blue strokes unroll and break into the melody's notes (waves.js) */
+    if(window.ppWave){var W0=1400,H0=1050,cs=Math.max(innerWidth/W0,innerHeight/H0);
+      ppWave(cs,(innerWidth-W0*cs)/2,(innerHeight-H0*cs)/2);
+      /* while the painting is there the strokes lie in it, under the veil and the name */
+      var wv=document.querySelector("svg.waves");if(wv){wv.style.zIndex="auto";sp.insertBefore(wv,sp.querySelector(".veil"));}}
+
+    if(sub)fly(tt.querySelector("p"),sub,E,D);
+    function done(){if(!sp.parentNode)return;var wv=sp.querySelector("svg.waves");
+      if(wv){wv.style.zIndex="52";document.body.appendChild(wv);}R.classList.remove("splashing");sp.remove();}
+    setTimeout(done,D+80);
+    try{localStorage.setItem("pp-intro","1")}catch(e){}}
+  function stop(e){e.preventDefault();go();}
+  addEventListener("wheel",stop,{passive:false});addEventListener("keydown",go);sp.addEventListener("click",go);
+  setTimeout(go,900);}
+fit();back();opening();addEventListener("resize",fit);addEventListener("load",function(){fit();back();});
+/* the gallery: a carousel that slides; arrows, dots, every seven seconds */
+var g=document.querySelector(".gallery");if(g){var tr=g.querySelector(".gtrack"),n=tr.children.length,dt=g.querySelectorAll(".gdots button"),c=0,timer;
+  function show(k){c=(k+n)%n;tr.style.transform="translateX("+(-100*c)+"%)";dt.forEach(function(x,i){x.classList.toggle("on",i===c);});}
+  function run(){clearInterval(timer);if(!still.matches)timer=setInterval(function(){show(c+1);},7000);}
+  dt.forEach(function(b,i){b.addEventListener("click",function(){show(i);run();});});
+  g.querySelector(".prev").addEventListener("click",function(){show(c-1);run();});
+  g.querySelector(".next").addEventListener("click",function(){show(c+1);run();});
+  g.addEventListener("mouseenter",function(){clearInterval(timer);});g.addEventListener("mouseleave",run);
+  /* on a touch screen a swipe sideways turns the gallery */
+  var x0=null,y0=0;g.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  g.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){show(c+(dx<0?1:-1));run();}},{passive:true});run();}
+})();</script>
+</body>
+</html>

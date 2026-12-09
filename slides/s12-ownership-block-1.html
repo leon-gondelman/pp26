@@ -1971,7 +1971,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   
 </section>
 <section>
-  <h2>exercise 1: environments along a sequence of&nbsp;moves</h2>
+  <h2><a class="cite" href="../exercises/s12_exercises.pdf">exercise 1</a>: environments along a sequence of&nbsp;moves</h2>
   <pre><code class="nohighlight"><span class="kw">let</span> a = Box::new(1);  <span class="kw">let</span> b = a;  <span class="kw">let</span> c = b;  *a</code></pre>
   <ol class="wide">
     <li>give the environment after each <code>let</code>, at stage&nbsp;1</li>
@@ -1979,6 +1979,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
     <li>the same two questions with <code>*c</code> in place of&nbsp;<code>*a</code></li>
     <li>the same two questions with <code>1</code> in place of <code>Box::new(1)</code> and <code>a</code> in place of&nbsp;<code>*a</code></li>
   </ol>
+  <p class="links"><a class="cite" href="../exercises/s12_exercises_solutions.pdf#page=1">solution&nbsp;(PDF)</a></p>
   
 </section>
 <section class="part" data-background-color="#23373B">
@@ -2114,7 +2115,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   
 </section>
 <section>
-  <h2>exercise 2: the first failing&nbsp;premise</h2>
+  <h2><a class="cite" href="../exercises/s12_exercises.pdf">exercise 2</a>: the first failing&nbsp;premise</h2>
   <p data-widow="1">for each program, at stage 2: give \(F(\Gamma)\) at the expression in orange, then name the rule and the premise that fail, or say that the program is&nbsp;accepted</p>
   <ol class="wide" type="a">
     <li><code>let x = 42; let r = &amp;mut x; let y = <span class="hl">x</span>;&nbsp;*r</code></li>
@@ -2122,6 +2123,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
     <li><code>let p = Box::new(1); let r = &amp;p; let q = <span class="hl">p</span>;&nbsp;*q</code></li>
     <li><code>let x = 42; let r = &amp;x; <span class="hl">*r =&nbsp;0</span></code></li>
   </ol>
+  <p class="links"><a class="cite" href="../exercises/s12_exercises_solutions.pdf#page=2">solution&nbsp;(PDF)</a></p>
   
 </section>
 <section class="part" data-background-color="#23373B">
@@ -2200,12 +2202,13 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   
 </section>
 <section>
-  <h2>exercise 3: live variables and loans in&nbsp;force</h2>
+  <h2><a class="cite" href="../exercises/s12_exercises.pdf">exercise 3</a>: live variables and loans in&nbsp;force</h2>
   <ol class="wide" type="a">
     <li data-widow="1">compute \(\live(e,\emptyset)\) for \(e\) = <code>let r = &amp;x; *r; let w = &amp;mut x; *w =&nbsp;0</code></li>
     <li data-widow="1">give \(K\) and \(F(\Gamma,K)\) at the expression in orange, and the verdict at stage 2 and at stage 3:<br><code>let p = Box::new(1); let r = &amp;p; let q = <span class="hl">p</span>;&nbsp;*q</code></li>
     <li>the same questions for<br><code>let p = Box::new(1); let r = &amp;p; let q = <span class="hl">p</span>; let s = r;&nbsp;*q</code></li>
   </ol>
+  <p class="links"><a class="cite" href="../exercises/s12_exercises_solutions.pdf#page=2">solution&nbsp;(PDF)</a></p>
   
 </section>
 <section id="b1-summary">
