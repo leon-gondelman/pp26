@@ -1575,7 +1575,7 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
     <p class="fragment current-visible" data-fragment-index="0"><code>both</code> takes two exclusive references and writes through each of&nbsp;them</p>
     <p class="fragment current-visible" data-fragment-index="1">the call borrows <code>x</code> exclusively for the first argument, then again for the&nbsp;second</p>
     <p class="fragment current-visible" data-fragment-index="2">in the body, <code>p</code> and <code>q</code> would be two exclusive references to one integer: neither would be&nbsp;exclusive</p>
-    <p class="fragment" data-fragment-index="3">the compiler rejects the second borrow: the first reference is still to be used by the&nbsp;call</p>
+    <p class="fragment" data-fragment-index="3">the compiler rejects the second borrow:<br>the first reference is still to be used by the&nbsp;call</p>
   </div>
   
 </section>
@@ -1592,7 +1592,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <div class="swap s12-say">
     <p class="fragment current-visible" data-fragment-index="0">the first argument is evaluated: an exclusive reference to&nbsp;\(x\)</p>
     <p class="fragment current-visible" data-fragment-index="1">during the second argument that reference exists, and no variable holds&nbsp;it</p>
-    <p class="fragment" data-fragment-index="2">a <span class="hl">pending value</span>: a value already computed that waits to be used; here, an argument that waits for the&nbsp;call</p>
+    <p class="fragment" data-fragment-index="2">a <span class="hl">pending value</span>: a value already computed that waits to be used;<br>here, an argument that waits for the&nbsp;call</p>
   </div>
   
 </section>
@@ -1608,7 +1608,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   </table>
   <div class="swap s12-say">
     <p class="fragment current-visible" data-fragment-index="0" data-widow="1">first argument, rule borrow mut: \(F=\emptyset\), the borrow is allowed; its type carries&nbsp;\(\mutl{x}\)</p>
-    <p class="fragment" data-fragment-index="1" data-widow="1">second argument: no variable holds the first reference, so \(F=\emptyset\) again: stage 3 <span class="s12-no">accepts</span> two exclusive references to&nbsp;\(x\)</p>
+    <p class="fragment" data-fragment-index="1" data-widow="1">second argument: no variable holds the first reference,<br>so \(F=\emptyset\) again: stage 3 <span class="s12-no">accepts</span> two exclusive references to&nbsp;\(x\)</p>
   </div>
   
 </section>
@@ -1633,7 +1633,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   </table>
   <ul>
     <li class="fragment">while an argument is typed, the arguments before it are pending, and the variables that the arguments after it use are&nbsp;live</li>
-    <li class="fragment" data-widow="1">\(\tau'\approx\tau\): equal up to the sets \(\Lambda\) of loans; the result type \(\tau\) is not a reference before stage&nbsp;5</li>
+    <li class="fragment" data-widow="1">\(\tau'\approx\tau\): equal up to the sets \(\Lambda\) of loans;<br>the result type \(\tau\) is not a reference before stage&nbsp;5</li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v4_temporaries.py#L27" data-file="minirust/checkers/v4_temporaries.py" data-at="# --- rule: call (stage 4)" data-to="# ---" target="_blank" rel="noopener">call</a></p>
   
@@ -1648,7 +1648,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   </table>
   <div class="swap s12-say">
     <p class="fragment current-visible" data-fragment-index="0" data-widow="1">first argument: nothing is pending, \(F=\emptyset\); the borrow is&nbsp;allowed</p>
-    <p class="fragment" data-fragment-index="1" data-widow="1">second argument: the type of the first is pending, so \(\mutl{x}\) is in force; the premise&nbsp;fails</p>
+    <p class="fragment" data-fragment-index="1" data-widow="1">second argument: the type of the first is pending,<br>so \(\mutl{x}\) is in force; the premise&nbsp;fails</p>
   </div>
   <div class="rules fragment" data-fragment-index="1">\[ \infr{\Gamma(x)=\tint \qquad \red{\unb{x}{\{\mutl{x}\}}}}{\Gamma;\,\Pi;\,K\vdash \borm{x}:\mref{\{\mutl{x}\}}{\tint}\dashv\Gamma}\rname{borrow mut} \]</div>
   
@@ -1688,7 +1688,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
     </div>
   </div>
   <p class="fragment"><code>gcc -Wall -Wextra -O2</code> and <code>gcc -fanalyzer</code>: no&nbsp;warning</p>
-  <p class="fragment">the type <code>int *same(int *)</code> does not say that the result is the argument: the interface problem of block 1, for&nbsp;references</p>
+  <p class="fragment">the type <code>int *same(int *)</code> does not say that the result is the argument:<br>the interface problem of block 1, for&nbsp;references</p>
   
 </section>
 <section>
@@ -1726,7 +1726,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <p class="fragment" data-widow="1">the <span class="hl">instantiation</span> \(\theta\) maps each \(\rho\) to the union of the sets \(\Lambda\) of the argument types \(\tau'_i\) whose parameter type mentions \(\rho\); \(\theta\tau\) is \(\tau\) with each \(\rho\) replaced by&nbsp;\(\theta(\rho)\)</p>
   <ul class="wide">
     <li class="fragment" data-widow="1">as \(\forall\alpha\) is instantiated at each use of a let-bound function in session 11, \(\forall\rho\) is instantiated at each&nbsp;call</li>
-    <li class="fragment" data-widow="1">two differences: \(\theta(\rho)\) is not found by unification, it is the smallest set that contains what the arguments bring; and \(\bar\rho\) is declared in the signature, not&nbsp;inferred</li>
+    <li class="fragment" data-widow="1">two differences: \(\theta(\rho)\) is not found by unification,<br>it is the smallest set that contains what the arguments bring;<br>and \(\bar\rho\) is declared in the signature, not&nbsp;inferred</li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v5_polymorphism.py#L47" data-file="minirust/checkers/v5_polymorphism.py" data-at="# --- rule: call (stage 5)" data-to="# ---" target="_blank" rel="noopener">call</a></p>
   
@@ -1758,9 +1758,9 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <div class="rules">\[ \infr{x_1:\tau_1,\dots,x_n:\tau_n;\ \emptyset;\ \emptyset\vdash e:\tau'\dashv\Gamma' \qquad \tau'\approx\tau \qquad \red{\Lambda'\subseteq\Lambda}}{\vdash\mathtt{fn}~f\langle\bar\rho\rangle(x_1{:}\tau_1,\dots,x_n{:}\tau_n)\rightarrow\tau~\{\,e\,\}}\rname{fn} \]</div>
   <p class="fragment" data-widow="1">\(\Lambda'\), \(\Lambda\): the sets of the type \(\tau'\) of the body and of the declared result type&nbsp;\(\tau\)</p>
   <ul class="wide">
-    <li class="fragment" data-widow="1">in the body, a parameter of type \(\sref{\{\rho\}}{\tau_0}\) carries <span style="white-space:nowrap">\(\rho\),</span> which is not a loan: it puts nothing in&nbsp;force</li>
+    <li class="fragment" data-widow="1">in the body, a parameter of type \(\sref{\{\rho\}}{\tau_0}\) carries <span style="white-space:nowrap">\(\rho\),</span><br>which is not a loan: it puts nothing in&nbsp;force</li>
     <li class="fragment" data-widow="1">in \(\fn{first}\), returning \(p\) is accepted; returning \(q\) is rejected:&nbsp;\(\{\rho'\}\not\subseteq\{\rho\}\)</li>
-    <li class="fragment">the body is checked once, for all callers; each caller is checked against the signature&nbsp;only</li>
+    <li class="fragment">the body is checked once, for all callers;<br>each caller is checked against the signature&nbsp;only</li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v5_polymorphism.py#L75" data-file="minirust/checkers/v5_polymorphism.py" data-at="# --- rule: function definition (stage 5)" data-to="# ---" target="_blank" rel="noopener">fn</a></p>
   
@@ -1800,20 +1800,20 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <table class="s12-facts">
     <tr><th></th><th>mini-Rust</th><th>Oxide&nbsp;(2019)</th><th>λ<sub>Rust</sub>, RustBelt&nbsp;(2018)</th></tr>
     <tr class="fragment"><td>programs&nbsp;typed</td><td>expressions of a small source&nbsp;language</td><td>a language close to source-level&nbsp;Rust</td><td>function bodies in continuation-passing style, near the compiler's intermediate&nbsp;form</td></tr>
-    <tr class="fragment"><td>a reference type&nbsp;carries</td><td>a set of&nbsp;loans</td><td>a region; the environment gives its set of&nbsp;loans</td><td>a lifetime&nbsp;\(\kappa\)</td></tr>
-    <tr class="fragment"><td>end of a&nbsp;borrow</td><td>computed: no live variable and no pending value carries the&nbsp;loan</td><td>computed: loan sets emptied by the&nbsp;rules</td><td>stated: an instruction of the program ends the&nbsp;lifetime</td></tr>
-    <tr class="fragment"><td>what is&nbsp;established</td><td><span class="hl">tested</span> against the Rust&nbsp;compiler</td><td><span class="hl">proved</span>: type safety, by progress and&nbsp;preservation</td><td><span class="hl">proved</span> in Coq: type safety, and several libraries with unsafe&nbsp;code</td></tr>
+    <tr class="fragment"><td>a reference type&nbsp;carries</td><td>a set of&nbsp;loans</td><td>a region;<br>the environment gives its set of&nbsp;loans</td><td>a lifetime&nbsp;\(\kappa\)</td></tr>
+    <tr class="fragment"><td>end of a&nbsp;borrow</td><td>computed: no live variable and no pending value carries the&nbsp;loan</td><td>computed:<br>loan sets emptied by the&nbsp;rules</td><td>stated: an instruction of the program ends the&nbsp;lifetime</td></tr>
+    <tr class="fragment"><td>what is&nbsp;established</td><td><span class="hl">tested</span> against the Rust&nbsp;compiler</td><td><span class="hl">proved</span>: type safety,<br>by progress and&nbsp;preservation</td><td><span class="hl">proved</span> in Coq: type safety, and several libraries with unsafe&nbsp;code</td></tr>
   </table>
   
 </section>
 <section id="b2-evidence">
   <h2>mini-Rust as a model: the&nbsp;evidence</h2>
-  <p>the property intended: a well-typed program never uses a moved variable, never frees a box twice, never uses a reference after its variable is gone, never accesses a variable against a loan in&nbsp;force</p>
+  <p>the property intended: a well-typed program never uses a moved variable,<br>never frees a box twice, never uses a reference after its variable is gone,<br>never accesses a variable against a loan in&nbsp;force</p>
   <ul class="wide">
-    <li class="fragment"><span class="hl">not proved</span>: mini-Rust has no operational semantics in this lecture, so the property is not even a statement about&nbsp;executions</li>
+    <li class="fragment"><span class="hl">not proved</span>: mini-Rust has no operational semantics in this lecture,<br>so the property is not even a statement about&nbsp;executions</li>
     <li class="fragment"><span class="hl">tested for agreement</span> with the Rust compiler on the 621,954 programs of at most 7 nodes: stage 5 alone accepts none and rejects 6,536 (<a class="cite" href="s12-ownership-block-1.html#/b1-apx-validation" target="_blank" rel="noopener">appendix of block&nbsp;1</a>)</li>
     <li class="fragment">the tests use every rule, detect 20 of the 32 deleted premises, run 91&nbsp;examples</li>
-    <li class="fragment">like Oxide and λ<sub>Rust</sub>, a calculus with typing rules; unlike them, without an operational semantics or a&nbsp;proof</li>
+    <li class="fragment">like Oxide and λ<sub>Rust</sub>, a calculus with typing rules;<br>unlike them, without an operational semantics or a&nbsp;proof</li>
   </ul>
   
 </section>
@@ -1821,11 +1821,11 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <h2>differences between mini-Rust and&nbsp;Rust</h2>
   <table class="s12-facts">
     <tr><th>program whose translation Rust&nbsp;accepts</th><th>ground of the rejection by&nbsp;mini-Rust</th></tr>
-    <tr class="fragment"><td><code>let r = &amp;mut x; both(r, &amp;mut y);&nbsp;*r</code></td><td>the call moves <code>r</code>; Rust lends <code>*r</code> again for the call, a <span class="hl">reborrow</span>, and <code>r</code> is usable after&nbsp;it</td></tr>
+    <tr class="fragment"><td><code>let r = &amp;mut x; both(r, &amp;mut y);&nbsp;*r</code></td><td>the call moves <code>r</code>; Rust lends <code>*r</code> again for the call,<br>a <span class="hl">reborrow</span>, and <code>r</code> is usable after&nbsp;it</td></tr>
     <tr class="fragment"><td><code>let r = &amp;mut x;&nbsp;inspect(r)</code></td><td>no coercion of an exclusive reference to a shared one at a&nbsp;call</td></tr>
-    <tr class="fragment"><td><code>{ let x = 1; &amp;x };&nbsp;()</code></td><td>the type of the block is a reference to its local variable, even though the value is&nbsp;discarded</td></tr>
+    <tr class="fragment"><td><code>{ let x = 1; &amp;x };&nbsp;()</code></td><td>the type of the block is a reference to its local variable,<br>even though the value is&nbsp;discarded</td></tr>
     <tr class="fragment"><td><code>let b =&nbsp;Box::new(&amp;x)</code></td><td>a box holds owned data only: no box of a&nbsp;reference</td></tr>
-    <tr class="fragment"><td><code>let r = &amp;x; let s = &amp;mut&nbsp;r</code></td><td>a borrowed variable has owned type: no reference to a&nbsp;reference</td></tr>
+    <tr class="fragment"><td><code>let r = &amp;x; let s = &amp;mut&nbsp;r</code></td><td>a borrowed variable has owned type:<br>no reference to a&nbsp;reference</td></tr>
     <tr class="fragment"><td><code>let x = 1; let x = 2;&nbsp;x</code></td><td>a variable is declared once: no&nbsp;shadowing</td></tr>
   </table>
   
@@ -1864,7 +1864,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
       <ul>
         <li class="fragment" data-fragment-index="0">the discipline is too restrictive for many low-level data structures and synchronization mechanisms, which mutate aliased&nbsp;state</li>
         <li class="fragment" data-fragment-index="1">the standard library of Rust writes them with <code>unsafe</code> operations, behind safe&nbsp;signatures</li>
-        <li class="fragment" data-fragment-index="2">such a library extends the type system: its signatures act as new typing&nbsp;rules</li>
+        <li class="fragment" data-fragment-index="2">such a library extends the type system:<br>its signatures act as new typing&nbsp;rules</li>
       </ul>
     </div>
     <div>
@@ -1886,11 +1886,11 @@ both(&amp;mut x, &amp;mut x)</code></pre>
 }</code></pre>
   <pre class="s12-out fragment" data-fragment-index="2"><code class="nohighlight">error[E0499]: cannot borrow `*v` as mutable more than once at a time</code></pre>
   <div class="swap s12-say">
-    <p class="fragment current-visible" data-fragment-index="0"><code>v</code> is an exclusive reference to a sequence of integers; the result is a pair of two such&nbsp;references</p>
+    <p class="fragment current-visible" data-fragment-index="0"><code>v</code> is an exclusive reference to a sequence of integers;<br>the result is a pair of two such&nbsp;references</p>
     <p class="fragment current-visible" data-fragment-index="1"><code>mid</code> is half the length of the&nbsp;sequence</p>
-    <p class="fragment" data-fragment-index="2">two exclusive borrows of <code>v</code>; the halves never overlap, and showing it needs arithmetic on indices, which the rules do not&nbsp;have</p>
+    <p class="fragment" data-fragment-index="2">two exclusive borrows of <code>v</code>; the halves never overlap,<br>and showing it needs arithmetic on indices, which the rules do not&nbsp;have</p>
   </div>
-  <p class="fragment" data-fragment-index="3" data-widow="1">a type system approximates: to reject every program that can go wrong, it also rejects some that cannot (session 11:&nbsp;\(\efun{x}{x~x}\))</p>
+  <p class="fragment" data-fragment-index="3" data-widow="1">a type system approximates: to reject every program that can go wrong,<br>it also rejects some that cannot (session 11:&nbsp;\(\efun{x}{x~x}\))</p>
   
 </section>
 <section>
@@ -1908,18 +1908,18 @@ both(&amp;mut x, &amp;mut x)</code></pre>
     <p class="fragment current-visible" data-fragment-index="0">the same signature as before: nothing in it mentions unsafe&nbsp;code</p>
     <p class="fragment current-visible" data-fragment-index="1">the length of the sequence and its&nbsp;half</p>
     <p class="fragment current-visible" data-fragment-index="2"><code>p</code> is a <span class="hl">raw pointer</span> to the first element: a pointer whose type carries no&nbsp;loan</p>
-    <p class="fragment" data-fragment-index="3">two references are built from <code>p</code> by functions declared unsafe; <code>unsafe</code> permits a short list of operations, calls to such functions among them, and every other check&nbsp;stays</p>
+    <p class="fragment" data-fragment-index="3">two references are built from <code>p</code> by functions declared unsafe;<br><code>unsafe</code> permits a short list of operations,<br>calls to such functions among them, and every other check&nbsp;stays</p>
   </div>
   
 </section>
 <section>
   <h2>a signature that acts as an&nbsp;axiom</h2>
   <ul class="wide">
-    <li>a caller of <code>halves</code> is checked by the compiler against the signature alone: it receives two exclusive references and uses them as&nbsp;such</li>
+    <li>a caller of <code>halves</code> is checked by the compiler against the signature alone:<br>it receives two exclusive references and uses them as&nbsp;such</li>
     <li class="fragment">the body is accepted by the compiler, and that does not establish what the signature states: raw pointers carry no&nbsp;loans</li>
-    <li class="fragment">with <code>from_raw_parts_mut(p, mid + 1)</code> the halves overlap, and the compiler accepts the function just the&nbsp;same</li>
+    <li class="fragment">with <code>from_raw_parts_mut(p, mid + 1)</code> the halves overlap,<br>and the compiler accepts the function just the&nbsp;same</li>
   </ul>
-  <p class="fragment">the signature is used by the rules as if it had been derived: an <span class="hl">axiom</span>. The library is <span class="hl">sound</span> when no safe caller can cause undefined behavior through&nbsp;it</p>
+  <p class="fragment">the signature is used by the rules as if it had been derived: an <span class="hl">axiom</span>.<br>The library is <span class="hl">sound</span> when no safe caller can cause undefined behavior through&nbsp;it</p>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/demos12/halves_wrong.rs#L5" data-file="demos12/halves_wrong.rs" data-at="fn halves" target="_blank" rel="noopener">halves_wrong.rs</a></p>
   
 </section>
@@ -1950,8 +1950,8 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <p>for each program, say what the signature states that the compiler did not check, and give a safe caller for which the statement is&nbsp;false</p>
   <ol class="wide" type="a">
     <li><code>halves</code> with <code>from_raw_parts_mut(p, mid + 1)</code> as its first&nbsp;half</li>
-    <li><code>fn twice(x: &amp;mut i32) -&gt; (&amp;mut i32, &amp;mut i32)</code>, whose body turns <code>x</code> into a raw pointer and builds two references from&nbsp;it</li>
-    <li><code>fn forget(p: &amp;Box&lt;i32&gt;)</code>, whose body frees the cell of <code>p</code> through a raw&nbsp;pointer</li>
+    <li><code>fn twice(x: &amp;mut i32) -&gt; (&amp;mut i32, &amp;mut i32)</code>,<br>whose body turns <code>x</code> into a raw pointer and builds two references from&nbsp;it</li>
+    <li><code>fn forget(p: &amp;Box&lt;i32&gt;)</code>,<br>whose body frees the cell of <code>p</code> through a raw&nbsp;pointer</li>
   </ol>
   <p class="links"><a class="cite" href="../exercises/s12_exercises_solutions.pdf#page=4">solution&nbsp;(PDF)</a></p>
   
@@ -1961,7 +1961,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <table class="s12-facts">
     <tr><th>judgment</th><th>what it&nbsp;states</th><th>what it cannot&nbsp;state</th></tr>
     <tr><td data-widow="1">\(\Gamma\vdash&nbsp;e:\tau\)</td><td>which kind of value an expression&nbsp;has</td><td>that a value is no longer&nbsp;available</td></tr>
-    <tr class="fragment"><td data-widow="1">\(\Gamma;\Pi;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td>what may be done with a value, and until&nbsp;when</td><td>that code outside the rules respects its&nbsp;signature</td></tr>
+    <tr class="fragment"><td data-widow="1">\(\Gamma;\Pi;K\vdash&nbsp;e:\tau\dashv\Gamma'\)</td><td>what may be done with a value,<br>and until&nbsp;when</td><td>that code outside the rules respects its&nbsp;signature</td></tr>
     <tr class="fragment"><td data-widow="1">\(\vDash&nbsp;e:\tau\)</td><td>that the executions of a program respect its&nbsp;type</td><td></td></tr>
   </table>
   <ul class="wide">
@@ -1975,7 +1975,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <h2>reading and&nbsp;material</h2>
   <ul class="wide">
     <li>A. Weiss, O. Gierczak, D. Patterson, A. Ahmed. <a class="cite" href="https://arxiv.org/abs/1903.00982" target="_blank" rel="noopener"><em>Oxide: The Essence of&nbsp;Rust</em></a></li>
-    <li>R. Jung, J.-H. Jourdan, R. Krebbers, D. Dreyer. <a class="cite" href="https://plv.mpi-sws.org/rustbelt/popl18/" target="_blank" rel="noopener"><em>RustBelt: Securing the Foundations of the Rust Programming Language</em></a>. POPL&nbsp;2018</li>
+    <li>R. Jung, J.-H. Jourdan, R. Krebbers, D. Dreyer. <a class="cite" href="https://plv.mpi-sws.org/rustbelt/popl18/" target="_blank" rel="noopener"><em>RustBelt:<br>Securing the Foundations of the Rust Programming Language</em></a>. POPL&nbsp;2018</li>
     <li><a class="cite" href="https://doc.rust-lang.org/nomicon/" target="_blank" rel="noopener"><em>The Rustonomicon</em></a>, chapters on ownership, lifetimes and unsafe&nbsp;code</li>
     <li>N. Matsakis. <a class="cite" href="https://github.com/rust-lang/rfcs/blob/master/text/2094-nll.md" target="_blank" rel="noopener"><em>RFC 2094: Non-lexical&nbsp;lifetimes</em></a></li>
     <li>for the lab: <a class="cite" href="minirust/index.html" target="_blank" rel="noopener">the mini-Rust checker, stage by stage</a>, and its&nbsp;<a class="cite" href="minirust/playground/index.html" target="_blank" rel="noopener">playground</a></li>
