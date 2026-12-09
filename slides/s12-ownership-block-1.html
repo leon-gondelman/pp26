@@ -1936,7 +1936,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   <div class="fragment rules">\[ \infr{\Gamma(x)=\tau \qquad \Copy(\tau)}{\Gamma\vdash x:\tau\dashv\Gamma}\rname{copy} \hspace{3em} \infr{\Gamma(x)=\tau \qquad \neg\Copy(\tau)}{\Gamma\vdash x:\tau\dashv\Gamma[x:\dg\tau]}\rname{move} \]</div>
   <ul class="wide">
     <li class="fragment" data-widow="1">\(\Gamma[x:\dg\tau]\) is \(\Gamma\) where the binding of \(x\) is replaced by&nbsp;\(x:\dg\tau\)</li>
-    <li class="fragment" data-widow="1">there is no rule for \(x:\dg\tau\): a moved variable cannot be&nbsp;used</li>
+    <li class="fragment" data-widow="1">no rule reads or moves \(x:\dg\tau\): a moved variable cannot be read or moved&nbsp;again</li>
     <li class="fragment">a value of a type that is not copyable is used <span class="hl">at most once</span>: such a type is&nbsp;<span class="hl">affine</span></li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v1_ownership.py#L35" data-file="minirust/checkers/v1_ownership.py" data-at="# --- rule: copy" data-to="# ---" target="_blank" rel="noopener">copy</a><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v1_ownership.py#L47" data-file="minirust/checkers/v1_ownership.py" data-at="# --- rule: move" data-to="# ---" target="_blank" rel="noopener">move</a></p>
