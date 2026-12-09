@@ -1518,6 +1518,10 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 /* the summary of block 1: the label and the judgment, set in math, keep a gap before the next column */
 .reveal #b1-summary table.s12-facts :is(td, th):is(:first-child, :nth-child(2)) { padding-right: 40px; }
 .reveal #b1-summary table.s12-facts td:nth-child(2) { white-space: nowrap; }
+/* the features outside mini-Rust: the three verdicts under the table, set on one line */
+.reveal #b2-outside > table.s12-facts { margin-bottom: 32px; }
+.reveal #b2-outside > div p { margin: 0; font-size: 32px; }
+.reveal #b2-outside > div ul { display: flex; column-gap: 48px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 32px; }
 /* a table row that is a fragment not yet shown draws no rule */
 .reveal table tr.fragment:not(.visible) > :is(td, th) { border-color: transparent; }
 /* the playground itself on a slide: the page in a frame, enlarged to the text size of the deck */

@@ -1518,6 +1518,10 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 /* the summary of block 1: the label and the judgment, set in math, keep a gap before the next column */
 .reveal #b1-summary table.s12-facts :is(td, th):is(:first-child, :nth-child(2)) { padding-right: 40px; }
 .reveal #b1-summary table.s12-facts td:nth-child(2) { white-space: nowrap; }
+/* the features outside mini-Rust: the three verdicts under the table, set on one line */
+.reveal #b2-outside > table.s12-facts { margin-bottom: 32px; }
+.reveal #b2-outside > div p { margin: 0; font-size: 32px; }
+.reveal #b2-outside > div ul { display: flex; column-gap: 48px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 32px; }
 /* a table row that is a fragment not yet shown draws no rule */
 .reveal table tr.fragment:not(.visible) > :is(td, th) { border-color: transparent; }
 /* the playground itself on a slide: the page in a frame, enlarged to the text size of the deck */
@@ -1834,8 +1838,17 @@ both(&amp;mut x, &amp;mut x)</code></pre>
     <tr class="fragment"><td>assigning to a reference&nbsp;variable</td><td><code>r =&nbsp;&amp;y</code></td></tr>
     <tr class="fragment"><td>conditionals and&nbsp;loops</td><td>at a join, the loans of every incoming&nbsp;path</td></tr>
     <tr class="fragment"><td>moving a value out of a&nbsp;box</td><td><code>let q = *p</code>, for a box of a&nbsp;box</td></tr>
+    <tr class="fragment"><td>reading through a reference to a&nbsp;box</td><td><code>**r</code>, a dereference of a&nbsp;dereference</td></tr>
     <tr class="fragment"><td>threads; mutation through shared&nbsp;references</td><td><code>Send</code>, <code>Sync</code>; <code>Cell</code>,&nbsp;<code>Mutex</code></td></tr>
   </table>
+  <div class="fragment">
+    <p>in mini-Rust, with <code>r</code> a shared reference to a box&nbsp;<code>b</code>:</p>
+    <ul>
+      <li><code>*r</code>: rejected, not&nbsp;Copy</li>
+      <li><code>inspect(r)</code>: rejected, no&nbsp;coercion</li>
+      <li><code>let r = &amp;b;&nbsp;0</code>:&nbsp;accepted</li>
+    </ul>
+  </div>
   
 </section>
 <section class="part" data-background-color="#23373B">
