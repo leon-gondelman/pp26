@@ -67,6 +67,14 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
   <div class="mgrid"><div class="mcard"><span class="ic"><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><span class="mid"><b><a href="https://leon-gondelman.github.io/pp26/exercises/s12_exercises.pdf">Warm-up</a></b></span><span class="ft"><span class="chips"><a class="chipb sol" href="https://leon-gondelman.github.io/pp26/exercises/s12_exercises_solutions.pdf">Solutions</a></span><span class="go">PDF &rarr;</span></span></div><div class="mcard"><span class="ic"><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="mid"><b><a href="https://leon-gondelman.github.io/pp26/slides/minirust/lab.html">Quest</a></b><span class="tx">Lab page</span></span><span class="ft"><span class="chips"></span><span class="go">Lab page &rarr;</span></span></div><div class="mcard wide" id="solutions"><span class="ic"><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/></svg></span><span class="mid"><b><a href="https://leon-gondelman.github.io/pp26/exercises/s12_exercises_solutions.pdf">Solutions</a></b><span class="tx">Warm-up — the exercises on ownership, borrowing and lifetimes, worked</span></span><span class="ft"><span class="chips"></span><span class="go">PDF &rarr;</span></span></div></div>
 </section>
 
+<section id="reading">
+  <h2>Reading</h2>
+  <ul class="refs">
+    <li>S. Klabnik, C. Nichols and C. Krycho, <em>The Rust Programming Language</em>: <a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">chapter 4, Understanding Ownership</a>, and <a href="https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html">section 10.3, Validating References with&nbsp;Lifetimes</a>.</li>
+    <li>A. Weiss, O. Gierczak, D. Patterson and A. Ahmed, <a href="https://arxiv.org/abs/1903.00982">&ldquo;Oxide: The Essence of Rust&rdquo;</a>, 2019: the calculus that the mini-Rust of the lecture&nbsp;simplifies.</li>
+    <li>D. J. Pearce, <a href="https://doi.org/10.1145/3443420">&ldquo;A Lightweight Formalism for Reference Lifetimes and Borrowing in Rust&rdquo;</a>, <em>ACM Transactions on Programming Languages and Systems</em> 43(1), 2021: a small formalism with a flow-sensitive type system for&nbsp;borrowing.</li>
+  </ul>
+</section>
 <style>
 .nside-short{display:none}
 .nside{font:400 .9rem/1.4 var(--sans)}
@@ -172,7 +180,7 @@ nav.nside-pane .nside-short{display:inline}
   nav.nside-pane a:not(.nside-back){padding:.4rem .55rem}
 }
 </style>
-<nav class="nside nside-pane" aria-label="Contents"><button class="nside-open" type="button" aria-expanded="false"><b>Contents</b><span class="nside-cur">Lecture</span><i aria-hidden="true">&#9662;</i></button><div class="nside-sheet"><a class="nside-back nside-title" href="#top"><span class="nside-full"><small>Session 12</small>Ownership and Borrowing</span><span class="nside-short">&uarr; Top</span></a><p class="nside-h">On this page</p><ol class="nside-top"><li><a href="#lecture">Lecture</a></li><li><a href="#lab">Lab</a></li></ol></div></nav>
+<nav class="nside nside-pane" aria-label="Contents"><button class="nside-open" type="button" aria-expanded="false"><b>Contents</b><span class="nside-cur">Lecture</span><i aria-hidden="true">&#9662;</i></button><div class="nside-sheet"><a class="nside-back nside-title" href="#top"><span class="nside-full"><small>Session 12</small>Ownership and Borrowing</span><span class="nside-short">&uarr; Top</span></a><p class="nside-h">On this page</p><ol class="nside-top"><li><a href="#lecture">Lecture</a></li><li><a href="#lab">Lab</a></li><li><a href="#reading">Reading</a></li></ol></div></nav>
 <script>
 (function(){
   document.querySelectorAll('nav.nside').forEach(function(nav){

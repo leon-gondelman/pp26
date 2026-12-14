@@ -68,6 +68,14 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
   <div class="mgrid"><div class="mcard"><span class="ic"><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><span class="mid"><b><a href="https://leon-gondelman.github.io/pp26/exercises/s11_exercises.pdf">Warm-up</a></b><span class="tx">Exercises on the typing of mini-ML, System F and the Hindley–Milner system, as one PDF.</span></span><span class="ft"><span class="chips"><a class="chipb sol" href="https://leon-gondelman.github.io/pp26/exercises/s11_exercises_solutions.pdf">Solutions</a></span><span class="go">PDF &rarr;</span></span></div><div class="mcard"><span class="ic"><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span class="mid"><b><a href="https://leon-gondelman.github.io/pp26/labs/lab11-algorithm-w/quest.html">Quest</a></b><span class="tx">Type inference for mini-ML: unification, then algorithm W, written in OCaml one function at a time.</span></span><span class="ft"><span class="chips"><a class="chipb" href="https://github.com/leon-gondelman/pp26/blob/main/labs/lab11-algorithm-w/w.ml">w.ml</a><a class="chipb sol" href="#solutions">Solutions</a></span><span class="go">Lab page &rarr;</span></span></div><div class="mcard wide many" id="solutions"><span class="ic"><svg class="el" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.8-5"/></svg></span><span class="mid"><b>Solutions</b><span class="tx"><span class="mlist"><a href="https://leon-gondelman.github.io/pp26/exercises/s11_exercises_solutions.pdf">Warm-up — the exercises on monomorphic and polymorphic typing, worked</a><a href="https://github.com/leon-gondelman/pp26/blob/main/labs/lab11-algorithm-w/w_solutions_commented.ml">Quest — algorithm W, the solution with comments on each definition</a><a href="https://github.com/leon-gondelman/pp26/blob/main/labs/lab11-algorithm-w/w_solutions.ml">Quest — algorithm W, the solution as plain code</a></span></span></span></div></div>
 </section>
 
+<section id="reading">
+  <h2>Reading</h2>
+  <ul class="refs">
+    <li>L. Damas and R. Milner, <a href="https://doi.org/10.1145/582153.582176">&ldquo;Principal type-schemes for functional programs&rdquo;</a>, POPL 1982: the Hindley&ndash;Milner system and algorithm&nbsp;W.</li>
+    <li>B. C. Pierce, <a href="https://www.cis.upenn.edu/~bcpierce/tapl/"><em>Types and Programming Languages</em></a>, MIT Press, 2002: chapter 22, Type&nbsp;Reconstruction.</li>
+    <li>The lecture is based on lecture materials by Jean-Christophe Filli&acirc;tre, given at ENS Paris and &Eacute;cole&nbsp;Polytechnique.</li>
+  </ul>
+</section>
 <style>
 .nside-short{display:none}
 .nside{font:400 .9rem/1.4 var(--sans)}
@@ -173,7 +181,7 @@ nav.nside-pane .nside-short{display:inline}
   nav.nside-pane a:not(.nside-back){padding:.4rem .55rem}
 }
 </style>
-<nav class="nside nside-pane" aria-label="Contents"><button class="nside-open" type="button" aria-expanded="false"><b>Contents</b><span class="nside-cur">Lecture</span><i aria-hidden="true">&#9662;</i></button><div class="nside-sheet"><a class="nside-back nside-title" href="#top"><span class="nside-full"><small>Session 11</small>Polymorphism</span><span class="nside-short">&uarr; Top</span></a><p class="nside-h">On this page</p><ol class="nside-top"><li><a href="#lecture">Lecture</a></li><li><a href="#lab">Lab</a></li></ol></div></nav>
+<nav class="nside nside-pane" aria-label="Contents"><button class="nside-open" type="button" aria-expanded="false"><b>Contents</b><span class="nside-cur">Lecture</span><i aria-hidden="true">&#9662;</i></button><div class="nside-sheet"><a class="nside-back nside-title" href="#top"><span class="nside-full"><small>Session 11</small>Polymorphism</span><span class="nside-short">&uarr; Top</span></a><p class="nside-h">On this page</p><ol class="nside-top"><li><a href="#lecture">Lecture</a></li><li><a href="#lab">Lab</a></li><li><a href="#reading">Reading</a></li></ol></div></nav>
 <script>
 (function(){
   document.querySelectorAll('nav.nside').forEach(function(nav){
