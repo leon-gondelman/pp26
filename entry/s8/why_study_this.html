@@ -275,7 +275,7 @@ different party checks each&nbsp;case.</p>
       virtual machine copies a message into the receiver's heap, except large binaries and literals, which it shares
       by reference; since the data is immutable, no sharing can be observed; the
       order between each pair of processes is kept; a send to the pid of a dead process returns normally, while a send to a registered name that no
-      longer exists raises <code>badarg</code>; a monitor turns a death into a <code>'DOWN'</code> message, where session 9&nbsp;begins.
+      longer exists raises <code>badarg</code>; a monitor turns a death into a <code>'DOWN'</code>&nbsp;message.
       <a href="https://www.erlang-factory.com/sfbay2014/rick-reed">WhatsApp's servers</a> and
       <a href="https://www.rabbitmq.com/resources/erlang-exchange-talk-final/ex.html">RabbitMQ</a> are
       built on Erlang; Elixir, on the same virtual machine, was the language of
@@ -340,7 +340,7 @@ accelerators, model servers and agents, and the messages are tasks, results and 
       used to train its largest model</a>, has actors:
       <a href="https://docs.ray.io/en/latest/ray-core/actors.html">an actor</a> is a stateful worker, an
       instance of a class that runs in its own Python process, and a call of one of its methods is a
-      message sent to it. When delivery is no longer assumed, faults become the subject; session 9 starts from a crash on one&nbsp;machine.</p>
+      message sent to it. When delivery is no longer assumed, faults become the&nbsp;subject.</p>
     </div>
     <div class="pt" role="tabpanel" id="pc-agents" aria-labelledby="tab-agents">
       <h3><img src="https://github.com/microsoft.png?size=96" alt="">Agent frameworks<span class="prop">The actor&nbsp;model</span></h3>

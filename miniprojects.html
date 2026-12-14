@@ -26,7 +26,7 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
   <p class="brand-sub">SW7 &middot; Autumn 2026 &middot; AAU Copenhagen</p>
   <nav aria-label="Course"><ul><li><a href="index.html">Overview</a></li><li><a href="index.html#sessions">Schedule</a></li><li><a href="exam.html">Exam format</a></li><li><a href="miniprojects.html" aria-current='page'>Mini-projects</a></li><li><a href="index.html#materials">Materials</a></li><li><a href="https://www.moodle.aau.dk/course/view.php?id=60967">Moodle ↗</a></li><li><a href="https://github.com/leon-gondelman/pp26">Repository ↗</a></li></ul></nav>
   <p class="railhead">Sessions</p>
-  <nav aria-label="Sessions"><ol class="railsessions"><li><a href="s1.html"><span class="n">01</span><span>Intro</span></a></li><li><a href="s2.html"><span class="n">02</span><span>Persistent and Ephemeral Data Structures</span></a></li><li><a href="s3.html"><span class="n">03</span><span>Algebraic Data Types and Objects</span></a></li><li><a href="s4.html"><span class="n">04</span><span>Functional Programming and Control</span></a></li><li><a href="s5.html"><span class="n">05</span><span>Functions as Values: Iterators and Streams</span></a></li><li><a href="s6.html"><span class="n">06</span><span>Asynchronous Programming</span></a></li><li><a href="s7.html"><span class="n">07</span><span>Multi-Threading</span></a></li><li><a href="s8.html"><span class="n">08</span><span>Message Passing</span></a></li><li><a href="s9.html"><span class="n">09</span><span>Failure and Recovery</span></a></li><li><a href="s10.html"><span class="n">10</span><span>Static Type Systems</span></a></li><li><a href="s11.html"><span class="n">11</span><span>Polymorphism</span></a></li><li><a href="s12.html"><span class="n">12</span><span>Advanced Type Systems II: Ownership</span></a></li></ol></nav>
+  <nav aria-label="Sessions"><ol class="railsessions"><li><a href="s1.html"><span class="n">01</span><span>Intro</span></a></li><li><a href="s2.html"><span class="n">02</span><span>Persistent and Ephemeral Data Structures</span></a></li><li><a href="s3.html"><span class="n">03</span><span>Algebraic Data Types and Objects</span></a></li><li><a href="s4.html"><span class="n">04</span><span>Functional Programming and Control</span></a></li><li><a href="s5.html"><span class="n">05</span><span>Functions as Values: Iterators and Streams</span></a></li><li><a href="s6.html"><span class="n">06</span><span>Asynchronous Programming</span></a></li><li><a href="s7.html"><span class="n">07</span><span>Multi-Threading</span></a></li><li><a href="s8.html"><span class="n">08</span><span>Message Passing</span></a></li><li><a href="s9.html"><span class="n">09</span><span>Failure and Recovery</span></a></li><li><a href="s10.html"><span class="n">10</span><span>Static Type Systems</span></a></li><li><a href="s11.html"><span class="n">11</span><span>Polymorphism</span></a></li><li><a href="s12.html"><span class="n">12</span><span>Ownership and Borrowing</span></a></li></ol></nav>
   <div class="railfoot">
     <a class="aaumark" href="https://www.en.aau.dk/">
       <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aalborg University" focusable="false"><path d="M56.913 45.79c-1.532-.698-3.072-.989-5.688-2.844-6.654-4.72-9.649-10.186-5.388-21.751 2.459-6.671 3.464-11.579 3.319-18.053-.082-.064-.406-.277-.483-.341-1.326 8.045-3.543 12.011-8.535 20.115-11.296 18.345-.675 29.574 4.344 33.605 4.99-2.878 9.253-7.061 12.431-12.222a29.9 29.9 0 0 1-.0-.0Z"/><path d="M44.807 3.108a44 44 0 0 0-.586-.312c-2.86 7.061-6.717 10.696-13.34 16.028-14.096 11.348-12.242 24.428-6.037 34.673a29.9 29.9 0 0 0 9.219.219c-5.916-9.028-8.436-19.409 1.243-31.63 5.75-7.262 8.16-11.708 9.501-18.978Z"/><path d="M42.83 2.093A30 30 0 0 0 30.001 0C13.432 0 0 13.432 0 30c0 7.61 2.834 14.558 7.503 19.845.363-14.55 4.184-21.62 17.203-28.462 8.876-4.665 14.2-8.256 18.124-19.29Z"/></svg><span>Aalborg University Copenhagen</span>
@@ -122,26 +122,26 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <li>a report in PDF, in English, of at most 10 pages for a group and at most 5 pages for an individual student, excluding front page, references and&nbsp;appendices;</li>
 <li>the code as a link to a repository with a tag or commit hash, or as an archive uploaded with the report, and the report says how to build and run&nbsp;it;</li>
 <li>the report is the group&rsquo;s joint work and does not state who wrote which&nbsp;part;</li>
-<li>all aids are allowed in the written part, including generative AI, under the AAU rules: the use is declared in the report, and reused text and code are&nbsp;referenced;</li>
 <li>submission in Digital Exam by the deadline set by the study secretariat, in early January&nbsp;2027.</li>
 </ul>
+<p>The rule on aids belongs to the exam format and is not a formal requirement: all aids are allowed in the written part, including generative AI, under the AAU rules; the use is declared in the report, and reused text and code are&nbsp;referenced.</p>
 
 <h3 id="report">The&nbsp;report</h3>
-<p>A recommended structure, not a&nbsp;requirement:</p>
+<p>A suggested structure, not a&nbsp;requirement:</p>
 <ol>
-<li><strong>The problem</strong>, half a page to a page: the group&rsquo;s formulation and the question of the course it is an instance&nbsp;of.</li>
+<li><strong>The problem</strong>, half a page to a page: the background and context, the problem formulation, and which question of the course it relates to and&nbsp;how.</li>
 <li><strong>The decision and its alternatives</strong>, one to two pages: the design decision applied, the alternatives, and the reasons for the choice, in the terms of the&nbsp;course.</li>
-<li><strong>What was built</strong>, two to three pages: the design, the key types and signatures, and the ten to thirty lines of code that carry the&nbsp;decision.</li>
-<li><strong>Evidence</strong>, one to two pages: tests, measurements, runs, the counter-example found; a claim that could have come out false and was&nbsp;checked.</li>
-<li><strong>Reflection</strong>, one page: what the paradigm gave and what it cost, what would be done differently, and the use of&nbsp;AI.</li>
-<li><strong>How to build and run</strong>, a quarter of a&nbsp;page.</li>
+<li><strong>What was built</strong>, two to three pages: the design, the key points, and some code snippets showing the most interesting or subtle code that carries the design&nbsp;decision.</li>
+<li><strong>Evidence</strong>, one to two pages: tests, measurements,&nbsp;runs.</li>
+<li><strong>Reflection</strong>, one page: what the chosen programming paradigm gave and what it cost, what would be done differently, and the use of&nbsp;AI.</li>
+<li><strong>Instructions on how to build and run</strong>, a quarter of a&nbsp;page.</li>
 </ol>
 <p>On AI: the report declares its use, ideally with three to five examples, each giving the request, the generated output, and the change the group made to&nbsp;it. At the oral every student explains any part of the work, so generated code that the group cannot explain is a&nbsp;risk.</p>
 
 <h3 id="dates">Deadlines</h3>
 <ul>
-<li><strong>11 November (S9)</strong> &mdash; proposals for an own topic, option (c), sent to the&nbsp;lecturer</li>
-<li><strong>18 November (S10)</strong> &mdash; registration of groups (or individual work) and topics through the form on Moodle, with the half-page problem for an own topic, an adjusted topic or a project built on the semester&nbsp;project</li>
+<li><strong>11 November</strong> &mdash; proposals for an own topic, option (c), sent to the&nbsp;lecturer</li>
+<li><strong>18 November (S11)</strong> &mdash; registration of groups (or individual work) and topics through the form on Moodle, with the half-page problem for an own topic, an adjusted topic or a project built on the semester&nbsp;project</li>
 <li><strong>Early January 2027</strong> &mdash; report and code submitted in Digital Exam (date set by the study&nbsp;secretariat)</li>
 <li><strong>January 2027</strong> &mdash; oral&nbsp;exams</li>
 </ul>
@@ -167,15 +167,15 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <tr data-id="channels" data-order="10" data-name="channels on shared memory" data-part="2" data-session="07" data-concepts="channels"><td><span class="tnum">11</span><svg class="mp-ic"><use href="#ic-channel"/></svg></td><td><a href="#channels">Channels on shared&nbsp;memory</a></td><td>What does it take to build Go&rsquo;s channels from locks and condition&nbsp;variables?</td><td>2</td><td>7,&nbsp;8</td><td>channels, rendezvous, <code>select</code>, memory&nbsp;model</td></tr>
 <tr data-id="actors" data-order="11" data-name="actors on threads" data-part="2" data-session="07" data-concepts="actors"><td><span class="tnum">12</span><svg class="mp-ic"><use href="#ic-actors"/></svg></td><td><a href="#actors">Actors on&nbsp;threads</a></td><td>Once every variable is private to an actor, what race condition&nbsp;remains?</td><td>2</td><td>7,&nbsp;8</td><td>actors, mailboxes, race&nbsp;conditions</td></tr>
 <tr data-id="every-interleaving" data-order="12" data-name="every interleaving" data-part="2" data-session="06" data-concepts="nondeterminism"><td><span class="tnum">13</span><svg class="mp-ic"><use href="#ic-interleave"/></svg></td><td><a href="#every-interleaving">Every&nbsp;interleaving</a></td><td>Can every schedule of a small concurrent program be run, so that the rare bug is&nbsp;found?</td><td>2</td><td>6,&nbsp;8</td><td>nondeterminism, schedules, model&nbsp;checking</td></tr>
-<tr data-id="local-first" data-order="13" data-name="local-first editor" data-part="2" data-session="08" data-concepts="replication"><td><span class="tnum">14</span><svg class="mp-ic"><use href="#ic-local"/></svg></td><td><a href="#local-first">A local-first&nbsp;editor</a></td><td>What must a merge satisfy for two offline copies to&nbsp;agree?</td><td>2</td><td>8,&nbsp;9</td><td>replication, conflict-free replicated data types,&nbsp;idempotence</td></tr>
-<tr data-id="spreadsheet" data-order="14" data-name="spreadsheet engine" data-part="3" data-session="03" data-concepts="dataflow"><td><span class="tnum">15</span><svg class="mp-ic"><use href="#ic-sheet"/></svg></td><td><a href="#spreadsheet">A spreadsheet&nbsp;engine</a></td><td>When a cell changes, what is recomputed, in which order, and how is a cycle&nbsp;reported?</td><td>3</td><td>3,&nbsp;13</td><td>dataflow, algebraic data types, declarative&nbsp;programming</td></tr>
+<tr data-id="local-first" data-order="13" data-name="local-first editor" data-part="2" data-session="08" data-concepts="replication"><td><span class="tnum">14</span><svg class="mp-ic"><use href="#ic-local"/></svg></td><td><a href="#local-first">A local-first&nbsp;editor</a></td><td>What must a merge satisfy for two offline copies to&nbsp;agree?</td><td>2</td><td>8</td><td>replication, conflict-free replicated data types,&nbsp;idempotence</td></tr>
+<tr data-id="spreadsheet" data-order="14" data-name="spreadsheet engine" data-part="3" data-session="03" data-concepts="dataflow"><td><span class="tnum">15</span><svg class="mp-ic"><use href="#ic-sheet"/></svg></td><td><a href="#spreadsheet">A spreadsheet&nbsp;engine</a></td><td>When a cell changes, what is recomputed, in which order, and how is a cycle&nbsp;reported?</td><td>3</td><td>3</td><td>dataflow, algebraic data types, declarative&nbsp;programming</td></tr>
 <tr data-id="type-checker" data-order="15" data-name="type checker" data-part="3" data-session="04" data-concepts="type checking"><td><span class="tnum">16</span><svg class="mp-ic"><use href="#ic-types"/></svg></td><td><a href="#type-checker">A type&nbsp;checker</a></td><td>Which terms does a checker reject before evaluation, and which further programs does let-polymorphism&nbsp;accept?</td><td>3</td><td>4, 10,&nbsp;11</td><td>type checking, unification,&nbsp;let&#8209;polymorphism</td></tr>
-<tr data-id="bdd" data-order="16" data-name="binary decision diagrams" data-part="3" data-session="02" data-concepts="data abstraction"><td><span class="tnum">17</span><svg class="mp-ic"><use href="#ic-bdd"/></svg></td><td><a href="#bdd">Binary decision&nbsp;diagrams</a></td><td>What must an abstract type hide so that two equal functions are the same&nbsp;node?</td><td>3</td><td>2, 5,&nbsp;12</td><td>data abstraction, hash-consing,&nbsp;memoisation</td></tr>
-<tr data-id="datalog" data-order="17" data-name="datalog engine" data-part="3" data-session="10" data-concepts="logic programming"><td><span class="tnum">18</span><svg class="mp-ic"><use href="#ic-datalog"/></svg></td><td><a href="#datalog">A Datalog&nbsp;engine</a></td><td>How does an engine answer a query from rules, and know that it has&nbsp;finished?</td><td>3</td><td>10,&nbsp;13</td><td>logic programming, matching, fixed&nbsp;points</td></tr>
+<tr data-id="bdd" data-order="16" data-name="binary decision diagrams" data-part="3" data-session="02" data-concepts="data abstraction"><td><span class="tnum">17</span><svg class="mp-ic"><use href="#ic-bdd"/></svg></td><td><a href="#bdd">Binary decision&nbsp;diagrams</a></td><td>What must an abstract type hide so that two equal functions are the same&nbsp;node?</td><td>3</td><td>2,&nbsp;5</td><td>data abstraction, hash-consing,&nbsp;memoisation</td></tr>
+<tr data-id="datalog" data-order="17" data-name="datalog engine" data-part="3" data-session="10" data-concepts="logic programming"><td><span class="tnum">18</span><svg class="mp-ic"><use href="#ic-datalog"/></svg></td><td><a href="#datalog">A Datalog&nbsp;engine</a></td><td>How does an engine answer a query from rules, and know that it has&nbsp;finished?</td><td>3</td><td>10</td><td>logic programming, matching, fixed&nbsp;points</td></tr>
 </tbody>
 </table>
 </div>
-<p class="mp-note">The parts of the course: 1, data and control (sessions 2 to 5); 2, coordination and communication (sessions 6 to 9); 3, types and abstraction (sessions 10 to&nbsp;13).</p>
+<p class="mp-note">The parts of the course: 1, data and control (sessions 2 to 5); 2, coordination and communication (sessions 6 to 8); 3, types and abstraction (sessions 10 to&nbsp;12).</p>
 
 <h2 id="details">The topics in&nbsp;detail</h2>
 <div id="mp-list">
@@ -245,11 +245,11 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <article class="topic" id="regex-continuations">
 <h3><span class="tnum">5</span> Regular expressions with&nbsp;continuations</h3>
 <p class="tmeta">Part 1 &middot; Sessions 4 and 5, lab 5 (part&nbsp;C)</p>
-<p><strong>The question.</strong> Lab 5&rsquo;s matcher handles <code>?</code> and <code>*</code> with two continuations: <code>succ</code> for what follows a match, and <code>fail</code> for where to go back. How far does that design reach, and what does it cost against a matcher compiled to an automaton? The decision is control: backtracking as continuations, against a state&nbsp;machine.</p>
+<p><strong>The question.</strong> The matcher of lab 5&rsquo;s exercise C4 (not set this year; its text is on the lab page) handles <code>?</code> and <code>*</code> with two continuations: <code>succ</code> for what follows a match, and <code>fail</code> for where to go back. How far does that design reach, and what does it cost against a matcher compiled to an automaton? The decision is control: backtracking as continuations, against a state&nbsp;machine.</p>
 <p><strong>The core.</strong> Two matchers for one small pattern&nbsp;language.</p>
 <ol class="steps">
 <li>Patterns as values of a datatype: literals, any character, concatenation, alternation, <code>*</code> and&nbsp;<code>+</code>.</li>
-<li>The continuation matcher of lab 5 extended to these patterns, answering whether the whole text&nbsp;matches.</li>
+<li>The continuation matcher of exercise C4 extended to these patterns, answering whether the whole text&nbsp;matches.</li>
 <li>The same patterns compiled to a nondeterministic automaton (Thompson&rsquo;s construction) and simulated without&nbsp;backtracking.</li>
 <li><em>Evidence</em>: the two matchers agree on generated patterns and texts; on the pattern <code>a?</code><sup><em>n</em></sup><code>a</code><sup><em>n</em></sup> against the text <code>a</code><sup><em>n</em></sup>, the work of the backtracking matcher grows exponentially with <em>n</em> and that of the automaton polynomially,&nbsp;measured.</li>
 </ol>
@@ -285,7 +285,7 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <li>Algorithm X with dancing links: a doubly linked matrix that a choice mutates by unlinking columns and rows, and that backtracking restores by relinking them in reverse&nbsp;order.</li>
 <li><em>Evidence</em>: both solvers find the same solutions on a set of puzzles, and the same number of solutions on a puzzle that has several; the time and memory of each are measured, and the report explains why relinking in reverse order restores the matrix&nbsp;exactly.</li>
 </ol>
-<p><strong>Directions.</strong> The solutions as a lazy sequence, so that a client takes the first or counts them all (session 5); the search written with success and failure continuations, as lab 5&rsquo;s matcher (session 4); the N-queens problem with columns that may stay uncovered; the choice of the column with the fewest rows, measured against the first column; a search split in parallel over the first&nbsp;choice.</p>
+<p><strong>Directions.</strong> The solutions as a lazy sequence, so that a client takes the first or counts them all (session 5); the search written with success and failure continuations, as the matcher of lab 5&rsquo;s exercise C4 (session 5); the N-queens problem with columns that may stay uncovered; the choice of the column with the fewest rows, measured against the first column; a search split in parallel over the first&nbsp;choice.</p>
 <p class="tsrc"><strong>To start.</strong> <a href="https://arxiv.org/abs/cs/0011047">D. E. Knuth, &ldquo;Dancing links&rdquo;, 2000</a>; <a href="https://norvig.com/sudoku.html">P. Norvig, &ldquo;Solving Every Sudoku&nbsp;Puzzle&rdquo;</a>.</p>
 <p class="tback"><a href="#topics">&uarr; Back to the&nbsp;table</a></p>
 </article>
@@ -370,7 +370,7 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <li>The bank account as an actor, and a transfer written as two messages (read the balance, then write it), which loses an update under a test that orders the&nbsp;messages.</li>
 <li><em>Evidence</em>: the same test with the transfer as one message, handled in one turn of the actor, and the report&rsquo;s statement of the invariant (the total amount of money) that the repair&nbsp;keeps.</li>
 </ol>
-<p><strong>Directions.</strong> The same program in Erlang, Elixir or Akka, side by side; a link between two actors, and what the failure of one does to the other (session 9); bounded mailboxes and backpressure; the dining philosophers as five actors and a&nbsp;waiter.</p>
+<p><strong>Directions.</strong> The same program in Erlang, Elixir or Akka, side by side; a link between two actors, and what the failure of one does to the other; bounded mailboxes and backpressure; the dining philosophers as five actors and a&nbsp;waiter.</p>
 <p class="tsrc"><strong>To start.</strong> <a href="https://learnyousomeerlang.com/the-hitchhikers-guide-to-concurrency">F. H&eacute;bert, &ldquo;Learn You Some Erlang for Great Good!&rdquo;, the chapter &ldquo;The Hitchhiker&rsquo;s Guide to Concurrency&rdquo;</a>; J. Armstrong, &ldquo;Making reliable distributed systems in the presence of software errors&rdquo;, PhD thesis,&nbsp;2003.</p>
 <p class="tback"><a href="#topics">&uarr; Back to the&nbsp;table</a></p>
 </article>
@@ -393,7 +393,7 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 
 <article class="topic" id="local-first">
 <h3><span class="tnum">14</span> Two tabs, one document: a local-first&nbsp;editor</h3>
-<p class="tmeta">Part 2 &middot; Sessions 8 and 9, lab 5; the core needs session 8 only, and session 9, on failure and retries, feeds the&nbsp;directions</p>
+<p class="tmeta">Part 2 &middot; Session 8, lab&nbsp;5</p>
 <p><strong>The question.</strong> Two copies of a document are edited at once, offline, and later merged, with no server deciding which edit wins. Each copy sends its whole state, and the receiver merges it into its own. What must the merge satisfy so that the two copies agree once every update has arrived, whatever the order and however often each arrives? The decision is state and communication: replicated data, and a merge that is commutative (the order of messages does not matter), associative (their grouping does not matter) and idempotent (a message received twice changes&nbsp;nothing).</p>
 <p><strong>The core.</strong> Two replicas, two replicated&nbsp;types.</p>
 <ol class="steps">
@@ -402,14 +402,14 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <li>A <em>set with removal</em> (an observed-remove set): each addition carries a tag unique across the replicas, and a removal records the tags it has seen; the merge is the union of the additions and the union of the removals, and an element is present when one of its tags is added and not removed. An element added on one replica while the other removes it thus&nbsp;survives.</li>
 <li><em>Evidence</em>: property-based tests of the three laws for each merge; a trace in which a naive set loses an addition that the observed-remove set keeps; a trace in which one update is lost for ever, and the report&rsquo;s account of why the replicas then&nbsp;disagree.</li>
 </ol>
-<p><strong>Directions.</strong> A replicated sequence of characters behind the signature of lab 5&rsquo;s rope (each character with a unique identifier and the identifier of the character it follows), so that the lab&rsquo;s editor merges two people&rsquo;s typing; retries that resend lost updates (session 9); a central server with operational transformation, compared on what each needs from the network; the size of the metadata per character after an editing session,&nbsp;measured.</p>
+<p><strong>Directions.</strong> A replicated sequence of characters behind the signature of lab 5&rsquo;s rope (each character with a unique identifier and the identifier of the character it follows), so that the lab&rsquo;s editor merges two people&rsquo;s typing; retries that resend lost updates; a central server with operational transformation, compared on what each needs from the network; the size of the metadata per character after an editing session,&nbsp;measured.</p>
 <p class="tsrc"><strong>To start.</strong> <a href="https://jakelazaroff.com/words/an-interactive-intro-to-crdts/">J. Lazaroff, &ldquo;An Interactive Intro to CRDTs&rdquo;</a>; M. Shapiro, N. Pregui&ccedil;a, C. Baquero and M. Zawirski, &ldquo;Conflict-free replicated data types&rdquo;, SSS 2011; <a href="https://www.inkandswitch.com/essay/local-first/">M. Kleppmann and others, &ldquo;Local-first software&rdquo;,&nbsp;2019</a>.</p>
 <p class="tback"><a href="#topics">&uarr; Back to the&nbsp;table</a></p>
 </article>
 
 <article class="topic" id="spreadsheet">
 <h3><span class="tnum">15</span> A spreadsheet&nbsp;engine</h3>
-<p class="tmeta">Part 3 &middot; Sessions 3 and&nbsp;13</p>
+<p class="tmeta">Part 3 &middot; Session&nbsp;3</p>
 <p><strong>The question.</strong> A spreadsheet stores formulas whose references to other cells determine the order of evaluation; the user never states that order. When one cell changes, what does the engine recompute, how does it find a cycle, and what does it report? The decision is declarative programming: dataflow, the formula as a datatype, minimal&nbsp;recomputation.</p>
 <p><strong>The core.</strong> A small engine, with a text&nbsp;interface.</p>
 <ol class="steps">
@@ -427,7 +427,7 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 <h3><span class="tnum">16</span> A type checker for lab 4&rsquo;s&nbsp;interpreter</h3>
 <p class="tmeta">Part 3 &middot; Sessions 4, 10 and 11, lab 4; the labs of sessions 10 and 11, on paper, work the typing rules and unification by&nbsp;hand</p>
 <p><strong>The question.</strong> Which terms does a checker reject before evaluation, which well-behaved terms does it still reject, and which further programs does let-polymorphism accept? Lab 4 runs any term. Once integers and booleans join the language, a term such as adding a function to a number gets stuck: the evaluator has no rule for it. The decision is types: what is checked, and&nbsp;when.</p>
-<p><strong>Before starting.</strong> The typing rules arrive in session 10 (18 November); the extended evaluator can be written&nbsp;before.</p>
+<p><strong>Before starting.</strong> The typing rules arrive in session 10 (16 November); the extended evaluator can be written&nbsp;before.</p>
 <p><strong>The core.</strong> Lab 4&rsquo;s small ML, given&nbsp;types.</p>
 <ol class="steps">
 <li>Lab 4&rsquo;s language extended with integers, booleans, <code>if</code> and <code>let</code>, as in the lab&rsquo;s extension &ldquo;a small&nbsp;ML&rdquo;.</li>
@@ -442,9 +442,9 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 
 <article class="topic" id="bdd">
 <h3><span class="tnum">17</span> Binary decision diagrams: a canonical form behind a&nbsp;signature</h3>
-<p class="tmeta">Part 3 &middot; Sessions 2, 5 and&nbsp;12</p>
+<p class="tmeta">Part 3 &middot; Sessions 2 and&nbsp;5</p>
 <p><strong>The question.</strong> A boolean function has many decision diagrams but only one that is reduced and ordered: the variables tested in a fixed order, no node with two equal children, and no two equal nodes. When every node is built through one constructor that returns the existing node whenever an equal one exists (hash-consing), two diagrams of the same function are the same node in memory, and the equality of two functions is one pointer comparison. What must an abstract type hide so that no client can build a diagram that breaks this, and what does the client gain from it? The decision is data abstraction: an invariant kept by a&nbsp;signature.</p>
-<p><strong>Before starting.</strong> Session 12 introduces data abstraction on 2 December; the lecture notes of Andersen below explain the diagrams from the&nbsp;beginning.</p>
+<p><strong>Before starting.</strong> The lecture notes of Andersen below explain the diagrams from the&nbsp;beginning.</p>
 <p><strong>The core.</strong> A small library of diagrams behind an abstract&nbsp;type.</p>
 <ol class="steps">
 <li>An abstract type of diagrams whose only constructor goes through a table of unique nodes, so that equal nodes are shared and no node has two equal&nbsp;children.</li>
@@ -459,7 +459,7 @@ if(/[?&]palette=old/.test(location.search))document.documentElement.classList.a
 
 <article class="topic" id="datalog">
 <h3><span class="tnum">18</span> A Datalog&nbsp;engine</h3>
-<p class="tmeta">Part 3 &middot; Sessions 10 and 13, lab&nbsp;2</p>
+<p class="tmeta">Part 3 &middot; Session 10, lab&nbsp;2</p>
 <p><strong>The question.</strong> A Datalog program states facts and rules; an engine chooses how to evaluate them to answer a query. What does an engine need, how does it know it has finished, and what does it cost against a search written by hand? The decision is declarative programming: rules as data, matching, and evaluation to a fixed&nbsp;point.</p>
 <p><strong>The core.</strong> Positive Datalog, evaluated&nbsp;bottom-up.</p>
 <ol class="steps">
