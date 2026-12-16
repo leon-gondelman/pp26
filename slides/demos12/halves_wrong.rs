@@ -1,5 +1,5 @@
 // A wrong implementation behind the same signature: the two parts share the element at index mid.
-// Accepted by the compiler, like halves.rs. The program prints the two lengths, 3 and 2, for a slice of 4.
+// Accepted by the compiler, like halves.rs. To be compiled only: running it is undefined behavior.
 use std::slice::from_raw_parts_mut;
 
 fn halves(v: &mut [i32]) -> (&mut [i32], &mut [i32]) {

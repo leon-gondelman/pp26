@@ -1632,7 +1632,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
     <tr class="fragment"><td>live&nbsp;variables</td><td data-widow="1">\(K_n=K\)</td><td data-widow="1">\(K_{i-1}=\live(e_i,K_i)\)</td></tr>
   </table>
   <ul>
-    <li class="fragment">while an argument is typed, the arguments before it are pending, and the variables that the arguments after it use are&nbsp;live</li>
+    <li class="fragment">while an argument is typed, the arguments before it are pending, and the variables that the later arguments or the rest of the program use are&nbsp;live</li>
     <li class="fragment" data-widow="1">\(\tau'\approx\tau\): equal up to the sets \(\Lambda\) of loans;<br>the result type \(\tau\) is not a reference before stage&nbsp;5</li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v4_temporaries.py#L27" data-file="minirust/checkers/v4_temporaries.py" data-at="# --- rule: call (stage 4)" data-to="# ---" target="_blank" rel="noopener">call</a></p>
@@ -1715,8 +1715,9 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   </table>
   <pre class="fragment"><code class="nohighlight"><span class="kw">fn</span> first&lt;'a, 'b&gt;(p: &amp;'a i32, q: &amp;'b i32) -&gt; &amp;'a i32 { p }</code></pre>
   <ul>
-    <li class="fragment" data-widow="1">“for all \(\rho\), \(\rho'\): the result comes from where the first argument comes&nbsp;from”</li>
-    <li class="fragment" data-widow="1">every \(\rho\) of the result occurs in a parameter; each reference type of a signature carries one \(\rho\), and no loan; \(\loans(\tau)\) keeps the loans of \(\Lambda\), not its&nbsp;parameters</li>
+    <li class="fragment" data-widow="1">mini-Rust says <span class="hl">where from</span>: the result has the loans of the first&nbsp;argument</li>
+    <li class="fragment" data-widow="1">Rust says <span class="hl">at which points of the program</span>: the result may be used only where the first argument still may, as it may lead to the same&nbsp;variable</li>
+    <li class="fragment" data-widow="1">every \(\rho\) of the result occurs in a parameter, and \(\rho\) itself is not a&nbsp;loan</li>
   </ul>
   
 </section>
@@ -1810,10 +1811,10 @@ both(&amp;mut x, &amp;mut x)</code></pre>
   <h2>mini-Rust as a model: the&nbsp;evidence</h2>
   <p>the property intended: a well-typed program never uses a moved variable,<br>never frees a box twice, never uses a reference after its variable is gone,<br>never accesses a variable against a loan in&nbsp;force</p>
   <ul class="wide">
-    <li class="fragment"><span class="hl">not proved</span>: mini-Rust has no operational semantics in this lecture,<br>so the property is not even a statement about&nbsp;executions</li>
+    <li class="fragment"><span class="hl">not proved</span>: mini-Rust has no formal operational semantics in this lecture,<br>so the property is stated only&nbsp;informally</li>
     <li class="fragment"><span class="hl">tested for agreement</span> with the Rust compiler on the 621,954 programs of at most 7 nodes: stage 5 alone accepts none and rejects 6,536 (<a class="cite" href="s12-ownership-block-1.html#/b1-apx-validation" target="_blank" rel="noopener">appendix of block&nbsp;1</a>)</li>
-    <li class="fragment">the tests use every rule, detect 20 of the 32 deleted premises, run 91&nbsp;examples</li>
-    <li class="fragment">like Oxide and λ<sub>Rust</sub>, a calculus with typing rules;<br>unlike them, without an operational semantics or a&nbsp;proof</li>
+    <li class="fragment">the tests use every rule for expressions, detect 20 of the 32 deleted premises, run 91&nbsp;examples</li>
+    <li class="fragment">like Oxide and λ<sub>Rust</sub>, a calculus with typing rules;<br>unlike them, without a formal operational semantics or a&nbsp;proof</li>
   </ul>
   
 </section>
@@ -1872,7 +1873,7 @@ both(&amp;mut x, &amp;mut x)</code></pre>
       <ul>
         <li class="fragment" data-fragment-index="3">the claim of a library: a program that uses its exported functions, with no unsafe code of its own, has no undefined&nbsp;behavior</li>
         <li class="fragment" data-fragment-index="4">the compiler accepts a library whose claim is false: the next slides show&nbsp;one</li>
-        <li class="fragment" data-fragment-index="5">RustBelt proves it by giving each type a meaning, more general than what the typing rules allow: semantic&nbsp;typing</li>
+        <li class="fragment" data-fragment-index="5">RustBelt proves it for several libraries, by giving each type a meaning, more general than what the typing rules allow: semantic&nbsp;typing</li>
       </ul>
     </div>
   </div>

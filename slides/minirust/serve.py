@@ -27,7 +27,7 @@ def compare(q):
               + 'fn main() { let _ = {\n' + show(parse(q['source'])) + '\n}; }\n')
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / 'case.rs'; p.write_text(source)
-        r = subprocess.run([rustc, '--edition=2024', '--emit=metadata', '-o', str(p.with_suffix('.rmeta')), str(p)],
+        r = subprocess.run([rustc, '--edition=2024', '-A', 'warnings', '--emit=metadata', '-o', str(p.with_suffix('.rmeta')), str(p)],
                            capture_output=True, text=True, timeout=20)
     return {'verdict': 'A' if r.returncode == 0 else 'R', 'message': r.stderr or 'rustc compiles the program.', 'source': source}
 

@@ -13,6 +13,44 @@ python3 serve.py        # then the address it prints: http://127.0.0.1:8000/play
 The playground edits a mini-Rust program, never the checker. A change to the checker is made in
 the Python files; the server is restarted after it.
 
+## Installation and start
+
+The web page shows the programs that are stored in the playground. A new program needs the checkers on the
+computer, with Python 3.9 or later. The button "Compare with rustc" also needs Rust.
+
+Step 1, the files. The course repository is downloaded from
+<https://github.com/leon-gondelman/pp26/archive/refs/heads/main.zip> and unpacked.
+
+Step 2, Python. The command below prints the version. Python comes from <https://www.python.org/downloads/>
+when the command is not found or the version is older than 3.9. No other package is needed. On Windows, the command is `python` or
+`py` in place of `python3`, here and in the rest of the lab.
+
+```sh
+python3 --version
+```
+
+Step 3, the server. A terminal is opened in the unpacked folder, which contains `pp26-main`. The server runs as long as
+this terminal stays open; Ctrl-C stops it.
+
+```sh
+cd pp26-main/slides/minirust
+python3 serve.py
+```
+
+Step 4, the playground. The browser opens the address printed by the server, for example
+<http://127.0.0.1:8000/playground/index.html>. The button "Check with the six checkers" then works on
+every program typed there.
+
+Step 5, Rust, for "Compare with rustc" and for exercise 6. Rust is installed with the instructions of
+<https://www.rust-lang.org/tools/install>. A new terminal is opened after the installation, the command
+below prints the version, and the server is started again.
+
+```sh
+rustc --version
+```
+
+The rest of the lab does not need Rust.
+
 ## Exercise 1: environments under copy and move
 
 Given the program below, predict the verdict of simple typing and of stage 1, then write, for each

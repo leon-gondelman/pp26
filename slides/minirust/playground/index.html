@@ -275,7 +275,7 @@ async function post(path, body) {
   }
   throw Error('no answer');
 }
-const NO_SERVER = 'An edited program is checked by the local server: run python3 serve.py in the folder minirust, then press the button again.';
+const NO_SERVER = 'An edited program is checked by the local server: run python3 serve.py in the folder minirust, then press the button again. The section “Installation and start” of the lab gives the steps.';
 
 async function check() {
   const mine = ++request, source = $('source').value;

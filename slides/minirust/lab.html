@@ -83,6 +83,19 @@ button.open::after{content:" \2192"}
 python3<span class="w"> </span>-m<span class="w"> </span>checkers<span class="w"> </span><span class="s2">&quot;let p = Box::new(42); consume(p); *p&quot;</span>
 python3<span class="w"> </span>serve.py<span class="w">        </span><span class="c1"># then the address it prints: http://127.0.0.1:8000/playground/index.html</span></code></pre>
 <p>The playground edits a mini-Rust program, never the checker. A change to the checker is made in the Python files; the server is restarted after it.</p>
+<section class="exercise"><h2>Installation and start</h2>
+<p>The web page shows the programs that are stored in the playground. A new program needs the checkers on the computer, with Python 3.9 or later. The button &quot;Compare with rustc&quot; also needs Rust.</p>
+<p>Step 1, the files. The course repository is downloaded from <a href="https://github.com/leon-gondelman/pp26/archive/refs/heads/main.zip" target="_blank" rel="noopener">https://github.com/leon-gondelman/pp26/archive/refs/heads/main.zip</a> and unpacked.</p>
+<p>Step 2, Python. The command below prints the version. Python comes from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">https://www.python.org/downloads/</a> when the command is not found or the version is older than 3.9. No other package is needed. On Windows, the command is <code>python</code> or <code>py</code> in place of <code>python3</code>, here and in the rest of the lab.</p>
+<pre class="py"><code>python3<span class="w"> </span>--version</code></pre>
+<p>Step 3, the server. A terminal is opened in the unpacked folder, which contains <code>pp26-main</code>. The server runs as long as this terminal stays open; Ctrl-C stops it.</p>
+<pre class="py"><code><span class="nb">cd</span><span class="w"> </span>pp26-main/slides/minirust
+python3<span class="w"> </span>serve.py</code></pre>
+<p>Step 4, the playground. The browser opens the address printed by the server, for example <a href="http://127.0.0.1:8000/playground/index.html" target="_blank" rel="noopener">http://127.0.0.1:8000/playground/index.html</a>. The button &quot;Check with the six checkers&quot; then works on every program typed there.</p>
+<p>Step 5, Rust, for &quot;Compare with rustc&quot; and for exercise 6. Rust is installed with the instructions of <a href="https://www.rust-lang.org/tools/install" target="_blank" rel="noopener">https://www.rust-lang.org/tools/install</a>. A new terminal is opened after the installation, the command below prints the version, and the server is started again.</p>
+<pre class="py"><code>rustc<span class="w"> </span>--version</code></pre>
+<p>The rest of the lab does not need Rust.</p>
+</section>
 <section class="exercise"><h2>Exercise 1: environments under copy and move</h2>
 <p>Given the program below, predict the verdict of simple typing and of stage 1, then write, for each use of a variable, the environment before it and the environment after it, with <code>†</code> on the moved variables.</p>
 <pre class="py"><code><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
