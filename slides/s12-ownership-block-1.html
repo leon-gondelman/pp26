@@ -1557,7 +1557,7 @@ html.print-pdf .reveal #callbacks .cbswap > .current-visible, html.reveal-print 
 </section>
 <section class="part" data-background-color="#23373B">
   <div class="eyebrow">INTRODUCTION</div>
-  <h1 style="width: 1470px; font-size: 1.705em"><em>Let's start with observing some memory <br>errors that C compiler&nbsp;accepts<br><br>and some key intuitions to enforce memory safety in a static and modular&nbsp;way</em></h1>
+  <h1 style="width: 1470px; font-size: 1.421em; position: relative; left: 0px; top: 74px"><em>Let's start with observing some memory <br>errors that C compiler&nbsp;accepts<br><br>and some key intuitions to enforce <br>memory safety in a static and modular&nbsp;way</em></h1>
   <div class="sub"><br></div>
   
 </section>
@@ -1584,7 +1584,7 @@ printf(<span class="str">"%d\n"</span>, *p);</code></pre>
       </ul>
     </div>
   </div>
-  <p class="fragment" data-fragment-index="5">only the body of <code>consume</code> shows that the cell is freed: <code>gcc</code> warns when it reads that body together with the call, and gives <span class="s12-no">no warning</span> on this file&nbsp;alone</p>
+  <p class="fragment" data-fragment-index="4">only the body of <code>consume</code> shows that the cell is freed: <code>gcc</code> warns when it reads that body together with the call, and gives <span class="s12-no">no warning</span> on this file&nbsp;alone</p>
   
 </section>
 <section>
@@ -1604,11 +1604,11 @@ printf(<span class="str">"%d\n"</span>, *p);</code></pre>
       <ul class="s12-lines">
         <li class="fragment" data-fragment-index="0" data-lit="0"><code>same</code> is defined in another file:<br>it takes a pointer and returns a&nbsp;pointer</li>
         <li class="fragment" data-fragment-index="1" data-lit="1"><code>x</code> is a local variable of&nbsp;<code>make</code></li>
-        <li class="fragment" data-fragment-index="2" data-lit="2"><code>same</code> returns its argument:<br><code>make</code> returns the address of <code>x</code>,<br>and <code>x</code> is gone when <code>make</code> returns:<br>a <span class="hl">dangling&nbsp;pointer</span></li>
+        <li class="fragment" data-fragment-index="2" data-lit="2"><code>same</code> returns its argument:<br><code>make</code> returns the address of <code>x</code>,<br>and <code>x</code> is gone when <code>make</code> returns:<br>a <span class="hl">dangling&nbsp;pointer</span> (= lives longer than it&nbsp;must)</li>
       </ul>
     </div>
   </div>
-  <p class="fragment" data-fragment-index="3">the missing fact is in another file: <code>same</code> returns its argument. With that body in view <code>gcc</code> reports the address of a local variable; without it, <span class="s12-no">no&nbsp;warning</span></p>
+  <p class="fragment" data-fragment-index="2">the missing fact is in another file: <code>same</code> returns its argument. With that body in view <code>gcc</code> reports the address of a local variable; without it, <span class="s12-no">no&nbsp;warning</span></p>
   
 </section>
 <section>
@@ -1633,7 +1633,7 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
       </ul>
     </div>
   </div>
-  <p class="fragment" data-fragment-index="5">a third time the error depends on a body: <code>grow</code> may free the block that <code>f</code> points to. <span style="white-space:nowrap">An analysis of the whole program reports it;</span><br>the compilation of this file gives <span class="s12-no">no&nbsp;warning</span></p>
+  <p class="fragment" data-fragment-index="4" style="width: 1558px; text-wrap: wrap">now, the error depends on whether the external function succeeds or not:<br><code>grow</code> may free the block that <code>f</code> points to.  <span style="white-space:nowrap">An analysis of the whole program reports it; <br></span>the compilation of this file gives <span class="s12-no">no&nbsp;warning</span></p>
   
 </section>
 <section>
@@ -1646,37 +1646,37 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
   </table>
   <ul class="wide">
     <li>each error can be found by an analysis, and <code>gcc</code> finds the three when it reads the whole program: one file, or every file at link&nbsp;time</li>
-    <li class="fragment" data-fragment-index="0">such an analysis is <span class="hl">not modular</span>: it reads the body of every function called, it is done again when one body changes, and a library without its source escapes&nbsp;it</li>
-    <li class="fragment" data-fragment-index="1">a modular check reads one function and the contracts (i.e. types) <span style="white-space:nowrap">of the others;</span> the type of a C function does not say whether it frees a pointer, or returns&nbsp;it</li>
+    <li>such an analysis is <span class="hl">not modular</span>: it reads the body of every function called, it is done again when one body changes, and a library without its source escapes&nbsp;it</li>
+    <li>a modular check reads one function and the contracts (i.e. types) <span style="white-space:nowrap">of the others;</span> the type of a C function does not say whether it frees a pointer, or returns&nbsp;it</li>
   </ul>
   
 </section>
 <section id="b1-aliasing">
   <h2>aliasing and&nbsp;ownership</h2>
-  <p>in each of the three programs, two names lead to the same memory: this is&nbsp;<span class="hl">aliasing</span></p>
-  <table class="s12-facts">
+  <p style="width: 1472px; text-wrap: wrap">in each of the three programs, two names lead to the same memory: this is&nbsp;<span class="hl">aliasing<br></span></p>
+  <p style="width: 1472px; text-wrap: wrap; position: relative; left: 0px; top: -16px"><span class="hl"><span style="font-weight: 300"><span style="color: var(--fg)">two names that only read are harmless; the danger is an alias with a change</span></span></span></p>
+  <table class="s12-facts" style="position: relative; top: -20px; left: 0px">
     <tr><th>error</th><th>the two&nbsp;names</th><th>the&nbsp;change</th></tr>
     <tr><td>use after&nbsp;free</td><td><code>p</code> in the caller, <code>p</code> in&nbsp;<code>consume</code></td><td><code>consume</code> frees the&nbsp;cell</td></tr>
     <tr><td>dangling&nbsp;pointer</td><td><code>x</code> and the pointer&nbsp;returned</td><td>the scope of <code>x</code> ends: <code>x</code> is&nbsp;gone</td></tr>
     <tr><td>invalidation through an&nbsp;alias</td><td><code>v</code> and&nbsp;<code>f</code></td><td><code>grow</code> frees the old&nbsp;block</td></tr>
   </table>
   <ul class="wide">
-    <li class="fragment" data-fragment-index="0">two names that only read are harmless; the danger is an alias with a&nbsp;<span class="hl">change</span></li>
-    <li class="fragment" data-fragment-index="1">a possible remedy is to control aliasing at compile time, with <span class="hl">ownership</span> in the types: <span style="white-space:nowrap">every value has one owner,</span> and passing the value on gives it&nbsp;away</li>
+    <li style="position: relative; left: -42px"><span class="c-green"><b>one possible solution</b></span>: control aliasing at compile time, with <span class="hl">ownership</span> in the types: <span style="white-space:nowrap">every value has one owner,</span> and passing the value on gives it&nbsp;away</li>
   </ul>
   
 </section>
 <section>
   <h2>from the judgment of session 11 to an affine&nbsp;judgment</h2>
-  <p data-widow="1"><span class="hl">previously</span>: \(\Gamma \vdash e : \tau\)<br>“in the environment \(\Gamma\), the expression \(e\) has type&nbsp;\(\tau\)”</p>
+  <p data-widow="1"><span class="hl">previously</span>:                                                                                         \(\Gamma \vdash e : \tau\)<br><em>“in the environment \(\Gamma\), the expression \(e\) has type&nbsp;\(\tau\)”</em></p>
   <ul class="wide">
-    <li data-widow="1">the environment \(\Gamma\) is the same before and after the&nbsp;expression</li>
-    <li data-widow="1">a hypothesis \(x:\tau\) can be used any number of&nbsp;times</li>
+    <li data-widow="1" style="position: relative; left: 46px">the environment \(\Gamma\) is the same before and after the&nbsp;expression</li>
+    <li data-widow="1" style="position: relative; left: 46px">a hypothesis \(x:\tau\) can be used any number of&nbsp;times</li>
   </ul>
-  <p class="fragment" data-fragment-index="0" data-widow="1"><span class="hl">affine type system</span>: \(\Gamma \vdash e : \tau \red{{}\dashv \Gamma'}\)<br>“in the environment \(\Gamma\), the expression \(e\) has type \(\tau\), and <span class="hl">leaves</span> the environment&nbsp;\(\Gamma'\)”</p>
-  <ul class="wide">
-    <li class="fragment" data-fragment-index="0" data-widow="1">a variable that has given its value away is no longer usable in&nbsp;\(\Gamma'\)</li>
-    <li class="fragment" data-fragment-index="0">a variable gives its value away <span class="hl">at most once</span>: this is how the types enforce&nbsp;<span class="hl">ownership</span></li>
+  <p class="fragment" data-fragment-index="0" data-widow="1"><span class="hl">affine type system</span>:        \(\Gamma \vdash e : \tau \red{{}\dashv \Gamma'}\)<br><em>“in the environment \(\Gamma\), the expression \(e\) has type \(\tau\), <br>and <span class="hl">leaves</span> the environment&nbsp;\(\Gamma'\)”</em></p>
+  <ul class="wide" style="position: relative; left: 46px">
+    <li class="fragment" data-fragment-index="0" data-widow="1">a variable that has given up ownership is no longer usable in&nbsp;\(\Gamma'\)</li>
+    <li class="fragment" data-fragment-index="0">a variable gives <span class="hl">ownership</span> away <span class="hl">at most once</span>: this is what the types&nbsp;check</li>
   </ul>
   
 </section>
@@ -1696,15 +1696,14 @@ free(p);</code></pre>
       <ul class="s12-lines">
         <li class="fragment" data-fragment-index="0" data-lit="0"><code>show</code>, in another file, prints the cell and frees&nbsp;nothing</li>
         <li class="fragment" data-fragment-index="1" data-lit="1"><code>p</code> owns a cell that holds&nbsp;42</li>
-        <li class="fragment" data-fragment-index="2" data-lit="2">the first call passes the value on: <code>show</code> is now its&nbsp;owner</li>
-        <li class="fragment" data-fragment-index="3" data-lit="3"><code>p</code> has given its value away: these two lines are <span class="s12-no">rejected,</span> although the program is&nbsp;correct</li>
+        <li class="fragment" data-fragment-index="2" data-lit="2">the first call passes ownership on: <code>show</code> now owns the&nbsp;cell</li>
+        <li class="fragment" data-fragment-index="3" data-lit="3"><code>p</code> no longer owns the cell: these two lines are <span class="s12-no">rejected,</span> although the program is&nbsp;correct</li>
       </ul>
     </div>
   </div>
   <ul class="wide">
-    <li class="fragment" data-fragment-index="4">a function that only reads has to give the value back: <code>p&nbsp;=&nbsp;show(p)</code></li>
-    <li class="fragment" data-fragment-index="5">with the two calls in <span class="hl">parallel</span> threads, even this fails: both need <code>p</code> at&nbsp;once</li>
-    <li class="fragment" data-fragment-index="6">what is missing is access to a value <span class="hl">without its&nbsp;ownership</span></li>
+    <li class="fragment" data-fragment-index="4" style="width: 1262px; text-wrap: wrap; position: relative; left: -20px; top: -34px">one could think that a function that only reads has just to give the value back: <code>p&nbsp;= show(p)</code>, but with the two calls in parallel threads, this fails: both threads need permission to read p at&nbsp;once</li>
+    <li class="fragment" data-fragment-index="5" style="position: relative; left: -20px; top: -34px">what is missing is R/WR access to a value <span class="hl">without its&nbsp;ownership</span></li>
   </ul>
   
 </section>
@@ -1713,13 +1712,13 @@ free(p);</code></pre>
   <table class="s12-facts">
     <tr><th>permission</th><th>reads</th><th>writes</th><th>frees</th><th>holders at one&nbsp;time</th><th>copyable</th></tr>
     <tr><td><span class="hl">ownership</span></td><td>yes</td><td>yes</td><td>yes</td><td>one</td><td>no</td></tr>
-    <tr class="fragment" data-fragment-index="0"><td><span class="hl">exclusive access</span>, read and&nbsp;write</td><td>yes</td><td>yes</td><td style="white-space: nowrap">only what<br>it&nbsp;replaces</td><td>one, and no&nbsp;reader</td><td>no</td></tr>
-    <tr class="fragment" data-fragment-index="1"><td><span class="hl">shared access</span>, read&nbsp;only</td><td>yes</td><td>no</td><td>no</td><td>any&nbsp;number</td><td>yes</td></tr>
+    <tr><td><span class="hl">exclusive access</span>, read and&nbsp;write</td><td>yes</td><td>yes</td><td style="white-space: nowrap">only what<br>it&nbsp;replaces</td><td>one, and no&nbsp;reader</td><td>no</td></tr>
+    <tr><td><span class="hl">shared access</span>, read&nbsp;only</td><td>yes</td><td>no</td><td>no</td><td>any&nbsp;number</td><td>yes</td></tr>
   </table>
   <ul class="wide">
-    <li class="fragment" data-fragment-index="2">shared access is copied, since several readers may need the value at once; the two others are given away when passed on, and stay&nbsp;unique</li>
-    <li class="fragment" data-fragment-index="3">one principle behind the table: a value has <span class="hl">several aliases</span> or it <span class="hl">can be changed</span>, never both at the same&nbsp;time</li>
-    <li class="fragment" data-fragment-index="4">a controlled exception in Rust: a library type such as <code>Cell</code> allows a write through shared&nbsp;access</li>
+    <li class="fragment" data-fragment-index="0">shared access is copied, since several readers may need the value at once; the two others are given away when passed on, and stay&nbsp;unique</li>
+    <li class="fragment" data-fragment-index="1">one principle behind the table: a value has <span class="hl">several aliases</span> or it <span class="hl">can be changed</span>, never both at the same&nbsp;time*</li>
+    <li class="fragment" data-fragment-index="2" style="font-size: 0.85em; width: 1444px; text-wrap: wrap; position: relative; left: 0px; top: 0px">*a controlled exception in Rust: a library type such as <code>Cell</code> allows a write through shared&nbsp;access</li>
   </ul>
   
 </section>
@@ -1728,12 +1727,12 @@ free(p);</code></pre>
   <p>the owner <span class="hl">lends</span> the value and remains its owner;<br>the borrower has access, without ownership, <span class="hl">for a limited&nbsp;time</span></p>
   <table class="s12-facts">
     <tr><th>the value&nbsp;is</th><th>the borrowers&nbsp;may</th><th>the owner&nbsp;may</th></tr>
-    <tr class="fragment" data-fragment-index="0"><td>lent for&nbsp;reading</td><td>read; there may be several of&nbsp;them</td><td>read, and lend again for&nbsp;reading</td></tr>
-    <tr class="fragment" data-fragment-index="1"><td>lent&nbsp;exclusively</td><td>read and write; there is only&nbsp;one</td><td>do nothing with the&nbsp;value</td></tr>
-    <tr class="fragment" data-fragment-index="2"><td>no longer&nbsp;lent</td><td>do nothing with the&nbsp;value</td><td>read, write, free and lend&nbsp;again</td></tr>
+    <tr><td>lent for&nbsp;reading</td><td>read; there may be several of&nbsp;them</td><td>read, and lend again for&nbsp;reading</td></tr>
+    <tr><td>lent&nbsp;exclusively</td><td>read and write; there is only&nbsp;one</td><td>do nothing with the&nbsp;value</td></tr>
+    <tr><td>no longer&nbsp;lent</td><td>do nothing with the&nbsp;value</td><td>read, write, free and lend&nbsp;again</td></tr>
   </table>
   <ul class="wide">
-    <li class="fragment" data-fragment-index="3"><code>show</code> borrows the cell for reading: each loan ends with its call, so both calls and <code>free(p)</code> are&nbsp;accepted</li>
+    <li><code>show</code> borrows the cell for reading: each loan ends with its call, so both calls and <code>free(p)</code> are&nbsp;accepted</li>
   </ul>
   
 </section>
@@ -1832,13 +1831,13 @@ printf(<span class="str">"%d\n"</span>, *f);</code></pre>
   <h2>roadmap of the&nbsp;session</h2>
   <table class="s12-facts">
     <tr><th>block&nbsp;1</th><th></th></tr>
-    <tr><td>part&nbsp;1</td><td>a primer on Rust: the three programs again, now&nbsp;rejected</td></tr>
-    <tr><td>part&nbsp;2</td><td>mini-Rust, a small language; stages 1 to 3: ownership, borrowing,&nbsp;liveness</td></tr>
+    <tr><td>part&nbsp;1</td><td><b>a primer on Rust: the three programs again, now&nbsp;rejected</b></td></tr>
+    <tr><td>part&nbsp;2</td><td><b>mini-Rust, a small language; stages 1 to 3: ownership, borrowing,&nbsp;liveness</b></td></tr>
     <tr><td>appendix</td><td>the Python type checker: its form, its validation, its use; a chronology of&nbsp;Rust</td></tr>
     <tr><th>block&nbsp;2</th><th></th></tr>
     <tr><td>part&nbsp;3</td><td>stages 4 and 5: pending values, lifetime&nbsp;parameters</td></tr>
-    <tr><td>part&nbsp;4</td><td>mini-Rust as a model of Rust: Oxide and RustBelt, its evidence, its differences from&nbsp;Rust</td></tr>
-    <tr><td>part&nbsp;5</td><td>unsafe code: a correct program rejected, semantic&nbsp;typing</td></tr>
+    <tr><td>part&nbsp;4</td><td><b>mini-Rust as a model of Rust: Oxide and RustBelt, its evidence, its differences from&nbsp;Rust</b></td></tr>
+    <tr><td>part&nbsp;5</td><td><b>unsafe code: a correct program rejected, semantic&nbsp;typing</b></td></tr>
   </table>
   
 </section>
@@ -2132,7 +2131,7 @@ println!(<span class="str">"{}"</span>, f);</code></pre>
   <ul class="wide">
     <li class="fragment" data-widow="1">\(\Gamma[x:\dg\tau]\) is \(\Gamma\) where the binding of \(x\) is replaced by&nbsp;\(x:\dg\tau\)</li>
     <li class="fragment" data-widow="1">no rule reads or moves \(x:\dg\tau\): a moved variable cannot be read or moved&nbsp;again</li>
-    <li class="fragment">a variable of a type that is not copyable gives its value away <span class="hl">at most once</span>: such a type is&nbsp;<span class="hl">affine</span></li>
+    <li class="fragment">a variable of a type that is not copyable gives ownership away <span class="hl">at most once</span>: such a type is&nbsp;<span class="hl">affine</span></li>
   </ul>
   <p class="links"><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v1_ownership.py#L35" data-file="minirust/checkers/v1_ownership.py" data-at="# --- rule: copy" data-to="# ---" target="_blank" rel="noopener">copy</a><a class="srclink" href="https://github.com/leon-gondelman/pp26/blob/main/slides/minirust/checkers/v1_ownership.py#L47" data-file="minirust/checkers/v1_ownership.py" data-at="# --- rule: move" data-to="# ---" target="_blank" rel="noopener">move</a></p>
   
